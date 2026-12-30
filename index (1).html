@@ -1,0 +1,3195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMM Character Fandom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&family=Kanit:wght@400;500;600;700&family=Kodchasan:wght@400;500;600;700&family=Mali:wght@300;400;500;600;700&family=Mitr:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #2a1408;
+      --surface: #3b1d0c;
+      --surface-light: #522810;
+      --admin-bar: #361a0a;
+      --admin-border: #f97316;
+      --text-main: #fff7ed;
+      --text-muted: #fdba74;
+      --border-color: rgba(251, 146, 60, 0.45);
+      --accent: #f97316;
+      --accent-hover: #ea580c;
+      --accent-text: #fff7ed;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: 'Itim', 'Prompt', 'Noto Sans Thai', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-display {
+      font-family: 'Itim', 'Mitr', 'Kanit', 'Prompt', sans-serif;
+    }
+
+    /* Overrides เพื่อให้ธีม Light และ Custom เปลี่ยนสีการ์ดและอินพุตได้ทั่วทั้งแอป */
+    .theme-light,
+    .theme-custom {
+      color: var(--text-main);
+    }
+    .theme-light .bg-\[\#1a1a1f\],
+    .theme-custom .bg-\[\#1a1a1f\],
+    .theme-light .hover\:bg-\[\#222229\]:hover,
+    .theme-custom .hover\:bg-\[\#222229\]:hover {
+      background-color: var(--surface) !important;
+    }
+    .theme-light .bg-\[\#121215\],
+    .theme-custom .bg-\[\#121215\] {
+      background-color: var(--bg-base) !important;
+    }
+    .theme-light .bg-\[\#24242b\],
+    .theme-custom .bg-\[\#24242b\] {
+      background-color: var(--surface-light) !important;
+    }
+    .theme-light .bg-\[\#1e2d2b\],
+    .theme-custom .bg-\[\#1e2d2b\] {
+      background-color: var(--admin-bar) !important;
+      border-color: var(--admin-border) !important;
+    }
+    .theme-light .text-white,
+    .theme-custom .text-white,
+    .theme-light .text-gray-200,
+    .theme-custom .text-gray-200,
+    .theme-light .text-gray-300,
+    .theme-custom .text-gray-300,
+    .theme-light .text-emerald-50,
+    .theme-custom .text-emerald-50 {
+      color: var(--text-main) !important;
+    }
+    .theme-light .text-gray-400,
+    .theme-custom .text-gray-400,
+    .theme-light .text-gray-500,
+    .theme-custom .text-gray-500 {
+      color: var(--text-muted) !important;
+    }
+    .theme-light .border-white\/10,
+    .theme-custom .border-white\/10,
+    .theme-light .border-white\/5,
+    .theme-custom .border-white\/5 {
+      border-color: var(--border-color) !important;
+    }
+    body:not(.theme-custom) .border-white\/10,
+    body:not(.theme-custom) .border-white\/5 {
+      border-color: var(--border-color) !important;
+    }
+    .theme-light .bg-\[\#f48fb1\],
+    .theme-custom .bg-\[\#f48fb1\] {
+      background-color: var(--accent) !important;
+      color: var(--accent-text) !important;
+    }
+    .theme-light .hover\:bg-\[\#f0719c\]:hover,
+    .theme-custom .hover\:bg-\[\#f0719c\]:hover {
+      background-color: var(--accent-hover) !important;
+    }
+    .theme-light .text-\[\#f48fb1\],
+    .theme-custom .text-\[\#f48fb1\] {
+      color: var(--accent) !important;
+    }
+    .theme-light .border-\[\#f48fb1\],
+    .theme-custom .border-\[\#f48fb1\] {
+      border-color: var(--accent) !important;
+    }
+    /* ปรับตัวหนังสือสีไฮไลท์ให้เป็นโทนสีส้มทั้งโหมด Dark และ Light */
+    body:not(.theme-custom) .text-\[\#f48fb1\] {
+      color: #fb923c !important;
+    }
+    body.theme-light .text-\[\#f48fb1\] {
+      color: #ea580c !important;
+    }
+    body:not(.theme-light):not(.theme-custom) .border-\[\#f48fb1\] {
+      border-color: #f97316 !important;
+    }
+    body:not(.theme-light):not(.theme-custom) .bg-\[\#f48fb1\] {
+      background-color: #f97316 !important;
+      color: #fff7ed !important;
+    }
+    body:not(.theme-light):not(.theme-custom) .hover\:bg-\[\#f0719c\]:hover {
+      background-color: #ea580c !important;
+    }
+    .text-amber-300,
+    .text-emerald-300 {
+      color: #000000 !important;
+    }
+    body:not(.theme-light):not(.theme-custom) .text-amber-300,
+    body:not(.theme-light):not(.theme-custom) .text-emerald-300 {
+      color: #ffffff !important;
+    }
+    .theme-light section.hero-gradient .text-white,
+    .theme-custom section.hero-gradient .text-white,
+    .theme-light section.hero-gradient .text-gray-200\/90,
+    .theme-custom section.hero-gradient .text-gray-200\/90 {
+      color: #ffffff !important;
+    }
+
+    /* พื้นหลัง Hero Banner ไล่เฉดสีบางๆ เพื่อให้รูปภาพพื้นหลังคมชัด */
+    .hero-gradient {
+      background:
+        linear-gradient(180deg, rgba(18, 18, 21, 0.25) 0%, rgba(18, 18, 21, 0.05) 45%, rgba(18, 18, 21, 0.55) 100%),
+        url('https://pbs.twimg.com/profile_banners/1329452809243201538/1797175814/1500x500') center 62%/cover no-repeat,
+        linear-gradient(135deg, #1b3634 0%, #24242b 55%, #3d2432 100%);
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalIn 0.2s ease-out;
+    }
+
+    /* ซ่อนแถบสกอร์แนวนอน แต่ยังปัด/เลื่อนด้วยลูกศรได้ */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Container หลัก -->
+  <div class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- ==================== แถบแอดมินด้านบน ==================== -->
+    <header id="adminBar" class="flex flex-wrap items-center justify-between gap-3 bg-[#1e2d2b] border border-[#2d423f] rounded-2xl px-4 py-2.5 shadow-lg">
+      <div class="flex items-center gap-2 text-sm text-emerald-50 font-medium">
+        <span>🛠️</span>
+        <span id="modeStatusText">โหมดแอดมิน</span>
+        <span class="opacity-60">•</span>
+        <span id="modeSubText" class="text-xs px-2 py-0.5 rounded-full bg-white/10">admin</span>
+      </div>
+
+      <!-- ด้านขวา: ปุ่มควบคุม -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>🗣️</span>
+          <span id="langToggleLabel">TH</span>
+        </button>
+        <button id="timeZoneBtn" onclick="openTimeZoneModal()" class="px-3.5 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>🌐</span>
+          <span id="timeZoneBtnLabel">TH (+07:00)</span>
+        </button>
+        <button id="installGuideBtn" onclick="openModal('installGuideModal')" class="px-3.5 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>📲</span>
+          <span>วิธีติดตั้ง</span>
+        </button>
+        <!-- ปุ่มเลือกธีม -->
+        <button id="themePickerBtn" onclick="openThemeModal()" class="px-3.5 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">ดาร์ก</span>
+        </button>
+        <button id="toggleModeBtn" onclick="toggleAdminMode()" class="px-4 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">
+          ดูหน้าผู้ใช้งาน
+        </button>
+        <button onclick="showToast('ออกจากระบบแอดมินเรียบร้อย (สลับเป็นโหมดผู้ใช้งาน)'); if(isAdminMode) toggleAdminMode();" class="px-4 py-1.5 rounded-full bg-[#151e1d] hover:bg-[#0d1413] text-gray-200 border border-white/10 text-xs sm:text-sm font-medium transition active:scale-95 cursor-pointer">
+          ออกจากระบบ
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <div class="space-y-3">
+      <!-- แถบหัวข้อทรงแคปซูลด้านบนแบนเนอร์ -->
+      <div class="bg-[#1f1e1e] border border-white/10 rounded-full px-6 py-4 text-center shadow-lg">
+        <h1 class="font-display font-bold text-3xl sm:text-5xl text-white leading-tight tracking-wide">
+          อนุบาลหลานเจม
+        </h1>
+        <p class="font-display font-medium text-base sm:text-xl text-gray-200 mt-1">
+          GMM Character Fandom
+        </p>
+      </div>
+
+      <section class="hero-gradient rounded-3xl p-6 sm:p-8 min-h-[180px] sm:min-h-[220px] border border-white/10 shadow-xl flex flex-col justify-end relative overflow-hidden">
+        <!-- ปุ่มคำสั่งในโหมดแอดมิน -->
+        <div id="heroAdminButtons" class="flex flex-wrap items-center gap-3 pt-1 relative z-10">
+          <button onclick="openEventModal()" class="px-5 py-2.5 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm shadow-lg transition active:scale-95 cursor-pointer">
+            + เพิ่มงาน
+          </button>
+          <button onclick="resetSampleData()" class="px-5 py-2.5 rounded-full bg-[#1a1a1f]/90 hover:bg-[#24242b] text-gray-200 border border-white/10 font-medium text-sm transition active:scale-95 cursor-pointer">
+            โหลดข้อมูลตัวอย่าง
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <p id="modeHintText" class="text-xs text-gray-400 px-1">
+      โหมดแอดมิน — การแก้ไขบันทึกในเบราว์เซอร์อัตโนมัติ (localStorage)
+    </p>
+
+    <!-- ==================== TABS NAVIGATION ==================== -->
+    <nav class="flex items-center gap-6 border-b border-white/10 px-1 overflow-x-auto">
+      <button id="tabBtnMascots" onclick="switchTab('mascots')" class="pb-3 text-sm sm:text-base font-display font-semibold border-b-2 border-[#f48fb1] text-white transition cursor-pointer whitespace-nowrap">
+        หน้าหลัก
+      </button>
+      <button id="tabBtnSchedule" onclick="switchTab('schedule')" class="pb-3 text-sm sm:text-base font-display font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition cursor-pointer whitespace-nowrap">
+        ตารางงาน
+      </button>
+      <button id="tabBtnGemmhouse" onclick="switchTab('gemmhouse')" class="pb-3 text-sm sm:text-base font-display font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition cursor-pointer whitespace-nowrap">
+        GEMMHOUSE
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: หน้าหลัก ==================== -->
+    <main id="tabContentMascots" class="space-y-6">
+      <!-- EVENT UPCOMING! (3 วันถัดไป) -->
+      <section id="upcomingHighlightsSection" class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-white">EVENT UPCOMING!</h2>
+            <p class="text-xs text-gray-400">คิวงานตั้งแต่วันนี้ไปจนถึงอีก 3 วันข้างหน้า</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="scrollUpcoming(-1)" aria-label="เลื่อนซ้าย" class="w-8 h-8 rounded-full bg-[#1a1a1f] hover:bg-[#24242b] border border-white/10 text-white flex items-center justify-center text-base leading-none cursor-pointer transition active:scale-95">
+                ‹
+              </button>
+              <button type="button" onclick="scrollUpcoming(1)" aria-label="เลื่อนขวา" class="w-8 h-8 rounded-full bg-[#1a1a1f] hover:bg-[#24242b] border border-white/10 text-white flex items-center justify-center text-base leading-none cursor-pointer transition active:scale-95">
+                ›
+              </button>
+            </div>
+            <button onclick="switchTab('schedule')" class="text-xs text-[#f48fb1] hover:underline cursor-pointer shrink-0">
+              ดูทั้งหมด →
+            </button>
+          </div>
+        </div>
+        <div id="upcomingHighlightsGrid" class="flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory scroll-smooth no-scrollbar touch-pan-x"></div>
+      </section>
+
+      <!-- หัวข้อรายชื่อหลานๆ -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">รู้จักเหล่าหลานๆ GMM</h2>
+          <p class="text-xs sm:text-sm text-gray-400">กดที่ชื่อหลานเพื่อดูประวัติและตารางงาน</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="mascotPageFilter" onchange="renderMascots()" class="px-3.5 py-2 rounded-full bg-[#1a1a1f] border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          <button id="addMascotBtn" onclick="openMascotModal()" class="px-4 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-xs sm:text-sm shadow transition active:scale-95 cursor-pointer">
+            + เพิ่มมาสคอต
+          </button>
+        </div>
+      </div>
+
+      <!-- กริดการ์ดมาสคอต -->
+      <div id="mascotGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </main>
+
+    <!-- ==================== TAB 2: ตารางงานรวม ==================== -->
+    <section id="tabContentSchedule" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-white">ตารางงานรวม</h2>
+          <p class="text-xs sm:text-sm text-gray-400">ดูคิวงานทั้งหมดแบบรายการ รายวัน รายสัปดาห์ หรือรายเดือน</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button id="viewBtnList" onclick="switchScheduleView('list')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer">
+            รายการ
+          </button>
+          <button id="viewBtnDay" onclick="switchScheduleView('day')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#1a1a1f] text-gray-300 border border-white/10 cursor-pointer">
+            รายวัน
+          </button>
+          <button id="viewBtnWeek" onclick="switchScheduleView('week')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#1a1a1f] text-gray-300 border border-white/10 cursor-pointer">
+            รายสัปดาห์
+          </button>
+          <button id="viewBtnCal" onclick="switchScheduleView('calendar')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#1a1a1f] text-gray-300 border border-white/10 cursor-pointer">
+            รายเดือน
+          </button>
+        </div>
+      </div>
+
+      <!-- ฟิลเตอร์ค้นหา -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="scheduleSearch" type="text" oninput="renderSchedule()" placeholder="ค้นหาชื่องาน หรือสถานที่..."
+          class="flex-1 px-4 py-2.5 rounded-full bg-[#1a1a1f] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        <div id="scheduleMascotFilterWrap" class="relative sm:w-64 shrink-0">
+          <button type="button" id="scheduleMascotFilterBtn" onclick="toggleScheduleMascotDropdown(event)"
+            class="w-full px-4 py-2.5 rounded-full bg-[#1a1a1f] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer flex items-center justify-between gap-2">
+            <span id="scheduleMascotFilterLabel" class="truncate">หลานๆ ทั้งหมด</span>
+            <span class="text-xs text-gray-400 shrink-0">▾</span>
+          </button>
+          <div id="scheduleMascotDropdown" class="hidden absolute right-0 mt-2 w-full sm:w-72 bg-[#1a1a1f] border border-white/10 rounded-2xl shadow-2xl z-30 p-2.5 space-y-2">
+            <div class="flex items-center justify-between px-1 pb-1 border-b border-white/10">
+              <span class="text-xs text-gray-400">เลือกได้หลายคน</span>
+              <button type="button" onclick="clearScheduleMascotFilter()" class="text-[11px] text-[#f48fb1] hover:underline cursor-pointer">ล้างทั้งหมด</button>
+            </div>
+            <div id="scheduleMascotChecklist" class="max-h-60 overflow-y-auto space-y-1 pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- มุมมองรายการ -->
+      <div id="scheduleListView" class="space-y-3"></div>
+
+      <!-- แถบนำทางวันที่ สำหรับรายวัน / รายสัปดาห์ -->
+      <div id="schedulePeriodNav" class="hidden flex flex-wrap items-center justify-between gap-2 bg-[#1a1a1f] border border-white/10 rounded-2xl px-4 py-2.5">
+        <button type="button" onclick="shiftSchedulePeriod(-1)" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white cursor-pointer">← ก่อนหน้า</button>
+        <div id="schedulePeriodLabel" class="font-display font-semibold text-sm text-[#f48fb1]"></div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="resetSchedulePeriodToday()" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-gray-200 cursor-pointer">วันนี้</button>
+          <button type="button" onclick="shiftSchedulePeriod(1)" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white cursor-pointer">ถัดไป →</button>
+        </div>
+      </div>
+
+      <!-- มุมมองรายวัน -->
+      <div id="scheduleDayView" class="hidden space-y-3"></div>
+
+      <!-- มุมมองรายสัปดาห์ -->
+      <div id="scheduleWeekView" class="hidden space-y-3"></div>
+
+      <!-- มุมมองรายเดือน (ปฏิทิน) -->
+      <div id="scheduleCalendarView" class="hidden bg-[#1a1a1f] border border-white/10 rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <button onclick="changeCalendarMonth(-1)" class="px-3 py-1.5 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white cursor-pointer">← เดือนก่อน</button>
+          <h3 id="calendarMonthTitle" class="font-display font-bold text-white text-base sm:text-lg"></h3>
+          <button onclick="changeCalendarMonth(1)" class="px-3 py-1.5 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white cursor-pointer">เดือนถัดไป →</button>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-xs text-gray-400 font-medium">
+          <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+        </div>
+        <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GEMMHOUSE ==================== -->
+    <section id="tabContentGemmhouse" class="hidden space-y-6">
+      <!-- เกี่ยวกับ GEMMHOUSE -->
+      <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="https://www.gemmhouse.com/assets/assets/app-icons/logo_gemnew.c54edbc2bf80bb7effe5061fec3caaf9.svg" alt="GEMMHOUSE Logo" class="h-10 sm:h-12 w-auto object-contain shrink-0" onerror="this.style.display='none'" />
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white truncate">เกี่ยวกับ GEMMHOUSE</h2>
+          </div>
+          <button id="editGemmhouseAboutBtn" onclick="openGemmhouseAboutModal()" class="px-3.5 py-1.5 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-gray-200 border border-white/10 cursor-pointer shrink-0">
+            ✏️ แก้ไข
+          </button>
+        </div>
+        <p id="gemmhouseAboutText" class="text-sm text-gray-300 whitespace-pre-line leading-relaxed"></p>
+        <div id="gemmhouseSocialLinks" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- ปุ่มสำรองที่นั่ง -->
+      <a href="https://www.gemmhouse.com/" target="_blank" rel="noopener noreferrer"
+        class="block w-full text-center px-6 py-3.5 rounded-2xl bg-orange-500 hover:bg-orange-400 text-white font-display font-bold text-base shadow-lg transition active:scale-[0.99]">
+        RESERVE SEAT - สำรองที่นั่ง
+      </a>
+
+      <!-- หลานเข้า GEMMHOUSE เมื่อไหร่น่ะ -->
+      <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="space-y-1">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-white">หลานเข้า GEMMHOUSE เมื่อไหร่น่ะ</h2>
+            <p class="text-xs text-gray-400">*ตารางสรุปยอดเข้าเท่านั้น ไม่ใช่ตารางล่วงหน้า จะสรุปสถิติเข้าหลังจบรอบคาเฟ่ของวันนั้นเท่านั้น</p>
+          </div>
+          <button id="editGemmhouseBtn" onclick="openGemmhouseModal()" class="px-4 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-xs sm:text-sm cursor-pointer">
+            + เพิ่ม
+          </button>
+        </div>
+        <div id="gemmhouseVisitsList" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Modal 1: รายละเอียดมาสคอต -->
+  <div id="mascotDetailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-lg p-6 animate-modal shadow-2xl space-y-4 my-8">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="detailAvatar" class="w-16 h-16 rounded-2xl bg-[#24242b] border border-white/10 flex items-center justify-center text-3xl overflow-hidden shrink-0"></div>
+            <div class="min-w-0 space-y-1">
+              <h3 id="detailName" class="font-display text-xl font-bold text-white truncate"></h3>
+              <div id="detailParentRow" class="flex flex-wrap items-center gap-2 min-w-0">
+                <img id="detailParentAvatar" src="" alt="ผู้ปกครอง" class="hidden w-6 h-6 rounded-full object-cover border border-white/20 shrink-0" />
+                <p id="detailParent" class="text-xs text-[#f48fb1] truncate"></p>
+              </div>
+              <div id="detailParentsList" class="hidden flex flex-wrap gap-1.5 pt-0.5"></div>
+            </div>
+          </div>
+          <button onclick="closeModal('mascotDetailModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer shrink-0">✕</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="detailTabProfile" onclick="switchDetailTab('profile')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer">ประวัติ</button>
+          <button id="detailTabSchedule" onclick="switchDetailTab('schedule')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#24242b] text-gray-300 cursor-pointer">ตารางงาน (<span id="detailEventCount">0</span>)</button>
+        </div>
+
+        <!-- ประวัติ -->
+        <div id="detailProfilePane" class="space-y-4">
+          <!-- หัวข้อวันเกิด และของโปรด -->
+          <div id="detailBirthdayFavBox" class="hidden space-y-2.5">
+            <div id="detailBirthdayRow" class="hidden bg-[#121215] rounded-2xl p-3.5 border border-white/5">
+              <div class="text-[11px] text-gray-400 mb-0.5">วันเกิด</div>
+              <div id="detailBirthday" class="text-sm text-white"></div>
+            </div>
+            <div id="detailFavoritesRow" class="hidden bg-[#121215] rounded-2xl p-3.5 border border-white/5 space-y-1.5">
+              <div class="text-[11px] text-gray-400">ของโปรด</div>
+              <div id="detailFavorites" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- หัวข้อผู้ปกครอง (แสดงรูปวงกลม + ชื่อเรียงแนวตั้ง) -->
+          <div id="detailParentsSection" class="space-y-2.5">
+            <div class="text-xs font-medium text-gray-300">ผู้ปกครอง</div>
+            <div id="detailParentsVerticalList" class="space-y-2.5"></div>
+          </div>
+
+          <div id="detailTraitBox" class="bg-[#121215] rounded-2xl p-3.5 border border-white/5">
+            <div class="text-[11px] text-gray-400 mb-0.5">เอกลักษณ์</div>
+            <div id="detailTrait" class="text-sm text-white"></div>
+          </div>
+          <div class="bg-[#121215] rounded-2xl p-3.5 border border-white/5">
+            <div class="text-[11px] text-gray-400 mb-0.5">ประวัติย่อ</div>
+            <div id="detailBio" class="text-sm text-gray-200 whitespace-pre-line"></div>
+          </div>
+          <div id="detailSocialBox" class="space-y-2">
+            <div class="text-[11px] text-gray-400">ช่องทางติดตาม</div>
+            <div id="detailSocialLinks" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- หัวข้อรูปครอบครัว (กริด 2 คอลัมน์ กรอบมุมโค้ง) -->
+          <div id="detailFamilyBox" class="hidden space-y-2.5 pt-2 border-t border-white/10">
+            <div class="text-xs font-medium text-gray-300">รูปครอบครัว</div>
+            <div id="detailFamilyGrid" class="grid grid-cols-2 gap-3"></div>
+          </div>
+
+          <div id="detailAdminActions" class="flex items-center justify-end gap-2 pt-2 border-t border-white/10">
+            <button onclick="editCurrentDetailMascot()" class="px-4 py-1.5 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-xs text-[#1a1116] font-semibold cursor-pointer">✏️ แก้ไขรายละเอียดทั้งหมด</button>
+            <button onclick="deleteCurrentDetailMascot()" class="px-4 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+          </div>
+        </div>
+
+        <!-- ตารางงานของหลาน -->
+        <div id="detailSchedulePane" class="hidden space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="dViewList" onclick="switchDetailScheduleView('list')" class="px-3 py-1 rounded-full text-xs font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer">รายการ</button>
+              <button id="dViewMonth" onclick="switchDetailScheduleView('month')" class="px-3 py-1 rounded-full text-xs font-medium bg-[#24242b] text-gray-300 cursor-pointer">เดือน</button>
+              <button id="dViewWeek" onclick="switchDetailScheduleView('week')" class="px-3 py-1 rounded-full text-xs font-medium bg-[#24242b] text-gray-300 cursor-pointer">สัปดาห์</button>
+              <button id="dViewDay" onclick="switchDetailScheduleView('day')" class="px-3 py-1 rounded-full text-xs font-medium bg-[#24242b] text-gray-300 cursor-pointer">วัน</button>
+            </div>
+            <button id="detailAddEventBtn" onclick="openEventModal(currentDetailMascotId)" class="px-3 py-1 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] text-xs font-semibold cursor-pointer">+ เพิ่มงาน</button>
+          </div>
+          <div id="detailDateNav" class="hidden flex items-center justify-between gap-2">
+            <button onclick="shiftDetailDate(-1)" class="px-2.5 py-1 rounded-full bg-[#24242b] text-xs text-white cursor-pointer">←</button>
+            <div id="detailDateLabel" class="hidden text-xs font-medium text-[#f48fb1]"></div>
+            <div class="flex items-center gap-1">
+              <button onclick="resetDetailDateToday()" class="px-2.5 py-1 rounded-full bg-[#24242b] text-[11px] text-gray-300 cursor-pointer">วันนี้</button>
+              <button onclick="shiftDetailDate(1)" class="px-2.5 py-1 rounded-full bg-[#24242b] text-xs text-white cursor-pointer">→</button>
+            </div>
+          </div>
+          <div id="detailScheduleContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: เพิ่ม/แก้ไขมาสคอต -->
+  <div id="mascotModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-lg p-6 animate-modal shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 id="mascotModalTitle" class="font-display text-xl font-bold text-white">เพิ่มมาสคอตใหม่</h3>
+        <button onclick="closeModal('mascotModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="mascotForm" onsubmit="saveMascot(event)" class="space-y-4">
+        <input type="hidden" id="mascotIdInput" />
+        <div class="flex items-center gap-4 bg-[#121215] p-3.5 rounded-2xl border border-white/10">
+          <div class="w-14 h-14 rounded-2xl bg-[#24242b] border border-white/10 flex items-center justify-center text-3xl overflow-hidden shrink-0">
+            <img id="mascotImagePreviewImg" src="" alt="preview" class="w-full h-full object-cover hidden" />
+            <span id="mascotImagePreviewEmoji">✨</span>
+          </div>
+          <div class="flex-1 min-w-0 space-y-2">
+            <input type="hidden" id="mascotImageData" />
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white border border-white/10 cursor-pointer">
+                อัปโหลดรูป
+                <input id="mascotImageFile" type="file" accept="image/*" onchange="handleMascotImageFile(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearMascotImage()" class="px-3 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">
+                ลบรูป
+              </button>
+            </div>
+            <input id="mascotImageUrl" type="url" oninput="handleMascotImageUrl(this.value)" placeholder="หรือวางลิงก์ URL รูปภาพ..."
+              class="w-full px-3 py-1.5 rounded-xl bg-[#1a1a1f] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div class="sm:col-span-3">
+            <label class="block text-xs text-gray-400 mb-1">ชื่อมาสคอต *</label>
+            <input id="mascotName" type="text" required placeholder="เช่น โฟก้าซัง (Polcasan)"
+              class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">อีโมจิ</label>
+            <input id="mascotEmoji" type="text" oninput="updateMascotPreviewFallback()" placeholder="🐻‍❄️"
+              class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white text-center focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">วันเกิด</label>
+          <div class="grid grid-cols-3 gap-2">
+            <select id="mascotBirthDay" class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+            <select id="mascotBirthMonth" class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+            <select id="mascotBirthYear" class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          </div>
+          <input id="mascotBirthday" type="hidden" />
+        </div>
+        <div class="space-y-2 bg-[#121215] p-3.5 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-gray-300 font-medium">ของโปรด (สูงสุด 10 อัน)</span>
+            <button type="button" onclick="addFavoriteRow()" class="px-3 py-1 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] text-xs font-semibold cursor-pointer">
+              + เพิ่มของโปรด
+            </button>
+          </div>
+          <div id="favoritesFormList" class="space-y-2"></div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">ผู้ปกครอง</label>
+          <input id="mascotParent" type="text" placeholder="เช่น เต - นิว"
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+
+        <!-- รายชื่อผู้ปกครองเพิ่มเติม (สูงสุด 8 คน) -->
+        <div class="space-y-2 bg-[#121215] p-3.5 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-gray-300 font-medium">ผู้ปกครอง (สูงสุด 8 คน)</span>
+            <button type="button" onclick="addParentRow()" class="px-3 py-1 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] text-xs font-semibold cursor-pointer">
+              + เพิ่มผู้ปกครอง
+            </button>
+          </div>
+          <div id="parentsFormList" class="space-y-2"></div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">เอกลักษณ์</label>
+          <input id="mascotTrait" type="text" placeholder="เช่น ขี้อ้อน ยิ้มเก่ง รักของอร่อย"
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">ประวัติย่อ</label>
+          <textarea id="mascotBio" rows="2" placeholder="รายละเอียดแนะนำตัวสั้นๆ..."
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] resize-y"></textarea>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-white/10">
+          <div class="text-xs text-gray-400 font-medium">ช่องทางติดตาม (4 ช่องทาง)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="socialX" type="url" placeholder="𝕏 ลิงก์ X (Twitter)"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+            <input id="socialIG" type="url" placeholder="📸 ลิงก์ Instagram"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+            <input id="socialTikTok" type="url" placeholder="🎵 ลิงก์ TikTok"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+            <input id="socialYT" type="url" placeholder="▶️ ลิงก์ YouTube"
+              class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+        </div>
+
+        <!-- รูปครอบครัว (ด้านล่างสุด) -->
+        <div class="space-y-2 pt-2 border-t border-white/10">
+          <div class="text-xs text-gray-400 font-medium">รูปครอบครัว</div>
+          <div class="flex flex-col gap-2 bg-[#121215] p-3.5 rounded-2xl border border-white/10">
+            <img id="mascotFamilyImagePreviewImg" src="" alt="family preview" class="w-full max-h-48 object-cover rounded-xl hidden border border-white/10" />
+            <input type="hidden" id="mascotFamilyImageData" />
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white border border-white/10 cursor-pointer">
+                อัปโหลดรูปครอบครัว
+                <input id="mascotFamilyImageFile" type="file" accept="image/*" onchange="handleFamilyImageFile(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearFamilyImage()" class="px-3 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">
+                ลบรูป
+              </button>
+            </div>
+            <input id="mascotFamilyImageUrl" type="url" oninput="handleFamilyImageUrl(this.value)" placeholder="หรือวางลิงก์ URL รูปครอบครัว..."
+              class="w-full px-3 py-1.5 rounded-xl bg-[#1a1a1f] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('mascotModal')" class="px-4 py-2 rounded-full bg-[#24242b] text-gray-300 text-sm cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: ตั้งค่าธีมแอป -->
+  <div id="themeModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-white">🎨 เลือกธีมของแอป</h3>
+        <button onclick="closeModal('themeModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <!-- ปุ่มเลือก 3 ธีมหลัก -->
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" id="themeOptDark" onclick="setAppTheme('dark')"
+          class="p-3 rounded-2xl border border-white/10 bg-[#121215] text-center transition cursor-pointer hover:border-[#f48fb1]/50">
+          <div class="text-2xl mb-1">🌙</div>
+          <div class="text-xs font-display font-semibold text-white">ดาร์ก</div>
+        </button>
+        <button type="button" id="themeOptLight" onclick="setAppTheme('light')"
+          class="p-3 rounded-2xl border border-white/10 bg-[#121215] text-center transition cursor-pointer hover:border-[#f48fb1]/50">
+          <div class="text-2xl mb-1">☀️</div>
+          <div class="text-xs font-display font-semibold text-white">ไลท์</div>
+        </button>
+        <button type="button" id="themeOptCustom" onclick="setAppTheme('custom')"
+          class="p-3 rounded-2xl border border-white/10 bg-[#121215] text-center transition cursor-pointer hover:border-[#f48fb1]/50">
+          <div class="text-2xl mb-1">🎨</div>
+          <div class="text-xs font-display font-semibold text-white">คัสตอม</div>
+        </button>
+      </div>
+
+      <!-- แผงปรับสีเองสำหรับโหมดคัสตอม -->
+      <div id="customThemeControls" class="hidden space-y-3 bg-[#121215] p-4 rounded-2xl border border-white/10">
+        <div class="text-xs font-medium text-gray-300">ปรับสีด้วยตัวเอง</div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <label class="flex items-center justify-between gap-2 bg-[#1a1a1f] px-3 py-2 rounded-xl border border-white/10">
+            <span class="text-gray-300">พื้นหลัง</span>
+            <input id="customBgColor" type="color" value="#1b1426" oninput="applyCustomColors()" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+          </label>
+          <label class="flex items-center justify-between gap-2 bg-[#1a1a1f] px-3 py-2 rounded-xl border border-white/10">
+            <span class="text-gray-300">สีการ์ด</span>
+            <input id="customSurfaceColor" type="color" value="#261c36" oninput="applyCustomColors()" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+          </label>
+          <label class="flex items-center justify-between gap-2 bg-[#1a1a1f] px-3 py-2 rounded-xl border border-white/10">
+            <span class="text-gray-300">ข้อความ</span>
+            <input id="customTextColor" type="color" value="#f5f3ff" oninput="applyCustomColors()" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+          </label>
+          <label class="flex items-center justify-between gap-2 bg-[#1a1a1f] px-3 py-2 rounded-xl border border-white/10">
+            <span class="text-gray-300">สีไฮไลท์</span>
+            <input id="customAccentColor" type="color" value="#c084fc" oninput="applyCustomColors()" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0" />
+          </label>
+        </div>
+        <div class="flex justify-end pt-1">
+          <button type="button" onclick="resetCustomTheme()" class="text-[11px] text-gray-400 hover:text-white underline cursor-pointer">
+            รีเซ็ตสีคัสตอมเริ่มต้น
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('themeModal')" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">
+          ตกลง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7: ป๊อปอัปคิวงานประจำวันที่เลือกบนปฏิทิน -->
+  <div id="calendarDayModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeModal('calendarDayModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-lg p-6 animate-modal shadow-2xl space-y-4 my-8">
+      <div class="flex items-start justify-between gap-3">
+        <h3 id="calendarDayModalTitle" class="font-display text-lg sm:text-xl font-bold text-[#f48fb1]"></h3>
+        <button type="button" onclick="closeModal('calendarDayModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer shrink-0">✕</button>
+      </div>
+      <div id="calendarDayModalContent" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closeModal('calendarDayModal')" class="px-5 py-2 rounded-full bg-[#24242b] hover:bg-white/10 text-gray-200 text-sm cursor-pointer">
+          ปิด
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8: ป๊อปอัพยืนยันการลบมาสคอตพร้อมรหัสผ่าน -->
+  <div id="deleteMascotConfirmModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[55] hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('deleteMascotConfirmModal')">
+    <div class="bg-[#1a1a1f] border border-rose-500/30 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-lg shrink-0">⚠️</div>
+          <div>
+            <h3 class="font-display text-lg font-bold text-white">ยืนยันการลบมาสคอต</h3>
+            <p class="text-xs text-rose-300">การลบข้อมูลจะไม่สามารถกู้คืนได้</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeModal('deleteMascotConfirmModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <p class="text-sm text-gray-300">
+        คุณต้องการลบข้อมูลของ <span id="deleteMascotTargetName" class="font-semibold text-white"></span> ใช่หรือไม่?
+      </p>
+
+      <form onsubmit="confirmDeleteMascotWithPassword(event)" class="space-y-3">
+        <div>
+          <label for="deleteMascotPasswordInput" class="block text-xs text-gray-400 mb-1">กรุณาใส่รหัสผ่านเพื่อยืนยันการลบ *</label>
+          <input id="deleteMascotPasswordInput" type="password" required placeholder="ใส่รหัสผ่าน..." autocomplete="off"
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-rose-400" />
+          <p id="deleteMascotPasswordError" class="hidden text-xs text-rose-400 mt-1.5">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('deleteMascotConfirmModal')" class="px-4 py-2 rounded-full bg-[#24242b] hover:bg-white/10 text-gray-300 text-sm cursor-pointer">
+            ยกเลิก
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-white font-display font-semibold text-sm cursor-pointer transition active:scale-95">
+            ยืนยันการลบ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 9: ป๊อปอัพแจ้งเตือนวันเกิดมาสคอต -->
+  <div id="birthdayPopupModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[58] hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('birthdayPopupModal')">
+    <div class="bg-[#1a1a1f] border border-[#f48fb1]/40 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-4 text-center">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-[#f48fb1]/15 text-[#f48fb1] text-xs font-semibold">🎉 HAPPY BIRTHDAY!</span>
+        <button type="button" onclick="closeModal('birthdayPopupModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <div class="text-4xl">🎂</div>
+      <div class="space-y-1">
+        <h3 class="font-display text-xl font-bold text-white">HAPPY BIRTHDAY!</h3>
+        <p id="birthdayPopupDateText" class="text-xs text-gray-400"></p>
+      </div>
+      <div id="birthdayPopupList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1 text-left"></div>
+      <div class="flex justify-center pt-1">
+        <button type="button" onclick="closeModal('birthdayPopupModal')" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer transition active:scale-95">
+          ปิดหน้าต่าง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 10: ป๊อปอัปแนะนำการติดตั้งแอป (Add to Home Screen) -->
+  <div id="installGuideModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[58] hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeModal('installGuideModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-md p-5 sm:p-6 animate-modal shadow-2xl space-y-4 my-8 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 sticky top-0 bg-[#1a1a1f] pb-2 z-10 border-b border-white/10">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-white">Add to Home Screen</h3>
+        <button type="button" onclick="closeModal('installGuideModal')" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <!-- ส่วน iPhone / iPad -->
+      <div class="bg-[#121215] border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-base shrink-0"></div>
+          <span class="font-display font-bold text-white text-sm sm:text-base">iPhone / iPad</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[11px] font-medium">Home Screen required</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          รองรับ iOS / iPadOS 16.4 ขึ้นไป เมื่อเปิดใช้งานผ่านไอคอนบนหน้าจอโฮม
+        </p>
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">เปิดเว็บนี้ใน <span class="font-semibold text-white">Safari</span> แล้วแตะปุ่ม <span class="font-semibold text-white">Share (แชร์)</span> ⬆️</p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">เลือก <span class="font-semibold text-white">“Add to Home Screen”</span> (เพิ่มไปยังหน้าจอโฮม) แล้วแตะ <span class="font-semibold text-white">“Add”</span></p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">เปิด <span class="font-semibold text-white">GMM Character Fandom</span> จากไอคอนบนหน้าจอโฮมเพื่อใช้งานได้ทันทีเหมือนแอป</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ส่วน Android -->
+      <div class="bg-[#121215] border border-white/10 rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-base shrink-0">📱</div>
+          <span class="font-display font-bold text-white text-sm sm:text-base">Android</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-medium">Works in Chrome</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          สามารถสร้างทางลัดไว้บนหน้าจอโฮมผ่าน Chrome เพื่อเข้าใช้งานได้สะดวกขึ้น
+        </p>
+        <div class="space-y-2">
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">เปิดเว็บนี้ใน <span class="font-semibold text-white">Chrome</span> แล้วแตะที่เมนู <span class="font-semibold text-white">⋮</span> มุมขวาบน</p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">เลือก <span class="font-semibold text-white">“Add to Home screen”</span> (เพิ่มลงในหน้าจอหลัก)</p>
+          </div>
+          <div class="flex items-start gap-2.5 bg-[#1a1a1f] border border-white/10 rounded-xl p-3">
+            <span class="w-6 h-6 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <p class="text-xs sm:text-sm text-gray-200 leading-relaxed">แตะ <span class="font-semibold text-white">“Install”</span> หรือ <span class="font-semibold text-white">“Create shortcut”</span> เพื่อเข้าถึงได้อย่างรวดเร็ว</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button type="button" onclick="closeModal('installGuideModal')" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer transition active:scale-95">
+          เข้าใจแล้ว
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 11: เลือก Time Zone -->
+  <div id="timeZoneModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[58] hidden items-center justify-center p-4" onclick="if(event.target === this) closeModal('timeZoneModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl font-bold text-white">🌐 เลือก Time Zone</h3>
+        <button type="button" onclick="closeModal('timeZoneModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 gap-2.5">
+        <button type="button" id="tzOptThailand" onclick="setTimeZoneMode('thailand')"
+          class="p-3.5 rounded-2xl border border-white/10 bg-[#121215] text-left transition cursor-pointer hover:border-[#f48fb1]/60 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-semibold text-sm text-white">🇹🇭 Thailand only</div>
+            <div class="text-xs text-gray-400">แสดงเวลาประเทศไทย (Asia/Bangkok, UTC+7)</div>
+          </div>
+          <span class="text-xs text-[#f48fb1] font-medium">+07:00</span>
+        </button>
+
+        <button type="button" id="tzOptLocal" onclick="setTimeZoneMode('local')"
+          class="p-3.5 rounded-2xl border border-white/10 bg-[#121215] text-left transition cursor-pointer hover:border-[#f48fb1]/60 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-semibold text-sm text-white">📍 My Time</div>
+            <div id="tzLocalSubText" class="text-xs text-gray-400">ใช้เขตเวลาตามอุปกรณ์ของคุณ</div>
+          </div>
+          <span id="tzLocalOffsetBadge" class="text-xs text-[#f48fb1] font-medium"></span>
+        </button>
+
+        <button type="button" id="tzOptCity" onclick="setTimeZoneMode('city')"
+          class="p-3.5 rounded-2xl border border-white/10 bg-[#121215] text-left transition cursor-pointer hover:border-[#f48fb1]/60 flex items-center justify-between gap-2">
+          <div>
+            <div class="font-display font-semibold text-sm text-white">🏙️ Pick a City</div>
+            <div class="text-xs text-gray-400">เลือกเมืองที่ต้องการดูเวลา</div>
+          </div>
+          <span id="tzCityOffsetBadge" class="text-xs text-[#f48fb1] font-medium"></span>
+        </button>
+      </div>
+
+      <div id="tzCityPickerWrap" class="hidden space-y-2 bg-[#121215] p-3.5 rounded-2xl border border-white/10">
+        <label for="tzCitySelect" class="block text-xs text-gray-400">เลือกเมือง</label>
+        <select id="tzCitySelect" onchange="changeSelectedCityTZ(this.value)"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-[#1a1a1f] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer">
+          <option value="Asia/Tokyo">🇯🇵 Tokyo (โตเกียว)</option>
+          <option value="Asia/Seoul">🇰🇷 Seoul (โซล)</option>
+          <option value="Asia/Singapore">🇸🇬 Singapore (สิงคโปร์)</option>
+          <option value="Asia/Taipei">🇹🇼 Taipei (ไทเป)</option>
+          <option value="Asia/Shanghai">🇨🇳 Shanghai / Beijing (เซี่ยงไฮ้ / ปักกิ่ง)</option>
+          <option value="Asia/Hong_Kong">🇭🇰 Hong Kong (ฮ่องกง)</option>
+          <option value="Asia/Jakarta">🇮🇩 Jakarta (จาการ์ตา)</option>
+          <option value="Asia/Manila">🇵🇭 Manila (มะนิลา)</option>
+          <option value="Europe/London">🇬🇧 London (ลอนดอน)</option>
+          <option value="Europe/Paris">🇫🇷 Paris (ปารีส)</option>
+          <option value="America/New_York">🇺🇸 New York (นิวยอร์ก)</option>
+          <option value="America/Los_Angeles">🇺🇸 Los Angeles (ลอสแอนเจลิส)</option>
+          <option value="Australia/Sydney">🇦🇺 Sydney (ซิดนีย์)</option>
+        </select>
+      </div>
+
+      <div class="bg-[#121215] rounded-2xl p-3.5 border border-white/5 text-center space-y-0.5">
+        <div class="text-[11px] text-gray-400">เวลาปัจจุบันตามโซนที่เลือก</div>
+        <div id="tzLivePreview" class="font-display font-bold text-base text-[#f48fb1]"></div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeModal('timeZoneModal')" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">
+          ตกลง
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: เพิ่ม/แก้ไขคิวงาน -->
+  <div id="eventFormModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeModal('eventFormModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-lg p-6 animate-modal shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 id="eventModalTitle" class="font-display text-xl font-bold text-white">เพิ่มคิวงานใหม่</h3>
+        <button type="button" onclick="closeModal('eventFormModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveEvent(event)" class="space-y-3">
+        <input type="hidden" id="eventIdInput" />
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">ชื่องาน *</label>
+          <input id="eventTitle" type="text" required placeholder="เช่น Polcasan Greet & Meet"
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">วันที่ *</label>
+            <input id="eventDate" type="date" required
+              class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">เวลาเริ่ม</label>
+            <input id="eventTimeStart" type="time"
+              class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-400 mb-1">เวลาจบ</label>
+            <input id="eventTimeEnd" type="time"
+              class="w-full px-3 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">สถานที่</label>
+          <input id="eventLocation" type="text" placeholder="เช่น GMM Grammy Place"
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">รายละเอียดเพิ่มเติม</label>
+          <textarea id="eventDetails" rows="2" placeholder="รายละเอียดงาน..."
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] resize-y"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">แฮชแท็ก</label>
+          <input id="eventHashtags" type="text" placeholder="#GMMTV #Polcasan"
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+        <div class="flex items-center gap-4 text-xs text-gray-200 pt-1">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="eventVisibility" value="open" checked class="accent-[#f48fb1]" /> 🟢 งานเปิด
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="eventVisibility" value="closed" class="accent-[#f48fb1]" /> 🔒 งานปิด
+          </label>
+        </div>
+        <div class="space-y-1.5 bg-[#121215] p-3 rounded-2xl border border-white/10">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-gray-300 font-medium">เลือกหลานที่ร่วมงาน *</span>
+            <span id="selectedMascotCount" class="text-[#f48fb1]">เลือกแล้ว 0 คน</span>
+          </div>
+          <div id="eventMascotCheckboxList" class="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-40 overflow-y-auto pr-1"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('eventFormModal')" class="px-4 py-2 rounded-full bg-[#24242b] text-gray-300 text-sm cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 5: เพิ่ม/แก้ไขวันหลานเข้า GEMMHOUSE -->
+  <div id="gemmhouseSelectModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeModal('gemmhouseSelectModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 id="gemmhouseModalTitle" class="font-display text-lg sm:text-xl font-bold text-white">🏠 เพิ่มวันหลานเข้า GEMMHOUSE</h3>
+        <button type="button" onclick="closeModal('gemmhouseSelectModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveGemmhouseVisit(event)" class="space-y-3">
+        <input type="hidden" id="gemmhouseVisitId" />
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">วันที่ *</label>
+          <input id="gemmhouseVisitDate" type="date" required
+            class="w-full px-4 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+        <div class="space-y-2">
+          <div class="text-xs text-gray-300 font-medium">หลานที่เข้า GEMMHOUSE (สูงสุด 3 คน)</div>
+          <select id="gemmhouseSlot1" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          <select id="gemmhouseSlot2" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          <select id="gemmhouseSlot3" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+        </div>
+        <div class="space-y-2 pt-1">
+          <div class="text-xs text-gray-300 font-medium">💮 ตราปั้มประจำวัน (ไม่บังคับ)</div>
+          <select id="gemmhouseStamp1" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          <select id="gemmhouseStamp2" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+          <select id="gemmhouseStamp3" class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] cursor-pointer"></select>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('gemmhouseSelectModal')" class="px-4 py-2 rounded-full bg-[#24242b] text-gray-300 text-sm cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 6: แก้ไขข้อมูลเกี่ยวกับ GEMMHOUSE -->
+  <div id="gemmhouseAboutModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto" onclick="if(event.target === this) closeModal('gemmhouseAboutModal')">
+    <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl w-full max-w-md p-6 animate-modal shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-lg sm:text-xl font-bold text-white">✏️ แก้ไขเกี่ยวกับ GEMMHOUSE</h3>
+        <button type="button" onclick="closeModal('gemmhouseAboutModal')" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="saveGemmhouseAbout(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">รายละเอียด</label>
+          <textarea id="gemmhouseAboutInput" rows="5" required
+            class="w-full px-4 py-2.5 rounded-xl bg-[#121215] border border-white/10 text-sm text-white focus:outline-none focus:border-[#f48fb1] resize-y"></textarea>
+        </div>
+        <div class="space-y-2 pt-1">
+          <div class="text-xs text-gray-400 font-medium">ช่องทางโซเชียล</div>
+          <input id="gemmhouseSocialX" type="url" placeholder="𝕏 ลิงก์ X (Twitter)"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          <input id="gemmhouseSocialTikTok" type="url" placeholder="🎵 ลิงก์ TikTok"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          <input id="gemmhouseSocialIG" type="url" placeholder="📸 ลิงก์ Instagram"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          <input id="gemmhouseSocialFB" type="url" placeholder="📘 ลิงก์ Facebook"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('gemmhouseAboutModal')" class="px-4 py-2 rounded-full bg-[#24242b] text-gray-300 text-sm cursor-pointer">ยกเลิก</button>
+          <button type="submit" class="px-6 py-2 rounded-full bg-[#f48fb1] hover:bg-[#f0719c] text-[#1a1116] font-display font-semibold text-sm cursor-pointer">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-2xl bg-[#1e2d2b] border border-[#2d423f] text-emerald-50 text-sm shadow-2xl"></div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY_MASCOTS = 'gmm_mascots_v4';
+    const STORAGE_KEY_EVENTS = 'gmm_events_v4';
+    const STORAGE_KEY_THEME = 'gmm_app_theme_v1';
+    const STORAGE_KEY_CUSTOM_THEME = 'gmm_custom_theme_v1';
+    const STORAGE_KEY_GEMMHOUSE_IDS = 'gmm_gemmhouse_ids_v1';
+    const STORAGE_KEY_GEMMHOUSE_VISITS = 'gmm_gemmhouse_visits_v1';
+    const STORAGE_KEY_GEMMHOUSE_ABOUT = 'gmm_gemmhouse_about_v1';
+    const STORAGE_KEY_GEMMHOUSE_SOCIALS = 'gmm_gemmhouse_socials_v1';
+    const STORAGE_KEY_BOOKMARKS = 'gmm_bookmarked_mascots_v1';
+    const STORAGE_KEY_TIMEZONE_MODE = 'gmm_tz_mode_v1';
+    const STORAGE_KEY_TIMEZONE_CITY = 'gmm_tz_city_v1';
+    const STORAGE_KEY_LANG = 'gmm_app_lang_v1';
+    const DELETE_MASCOT_PASSWORD = 'admin1234';
+    const DEFAULT_GEMMHOUSE_ABOUT = `A PLACE FULL OF FLAVOR AND FUN
+🗓️ OPEN DAILY
+⏳ 9 am - 9 pm
+📍 2nd Floor, GMM Grammy Place
+#GEMMHOUSE #GMMTV`;
+    const DEFAULT_GEMMHOUSE_SOCIALS = {
+      x: 'https://x.com/GEMMHOUSE',
+      tiktok: 'https://www.tiktok.com/@gemm_house_th',
+      ig: 'https://www.instagram.com/gemmhouseth',
+      fb: 'https://www.facebook.com/gemmhouse',
+    };
+    const DEFAULT_CUSTOM_THEME = {
+      bg: '#1b1426',
+      surface: '#261c36',
+      text: '#f5f3ff',
+      accent: '#c084fc',
+    };
+
+    const SAMPLE_MASCOTS = [
+      { id: 'polcasan', name: 'โฟก้าซัง (Polcasan)', emoji: '🐻‍❄️', parent: 'เต - นิว', trait: 'ขี้อ้อน ยิ้มเก่ง รักของอร่อย', bio: 'หลานชายสุดน่ารักขวัญใจแฟนๆ ประจำตึก GMM', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'kingman', name: 'KING MAN (คิงแมน)', emoji: '👑', birthday: '30 ธันวาคม 2569', parent: 'คริส - สิงโต', trait: '', bio: 'มาสคอตประจำบ้าน คริส - สิงโต', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'babii', name: 'BABII (เบบี๋)', emoji: '🍼', parent: 'ออฟ - กัน', trait: '', bio: 'มาสคอตประจำบ้าน ออฟ - กัน', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'mrsaturnworld', name: 'MR. SATURN WORLD (มิสเตอร์ แซตเทิร์นเวิลด์)', emoji: '🪐', parent: 'เอิร์ท - มิกซ์', trait: '', bio: 'มาสคอตประจำบ้าน เอิร์ท - มิกซ์', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'yuzumumu', name: 'YUZU MUMU (ยูซุ มุมุ)', emoji: '🍊', parent: 'เฟิร์ส - ข้าวตัง', trait: '', bio: 'มาสคอตประจำบ้าน เฟิร์ส - ข้าวตัง', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'permpoon', name: 'PERMPOON (เพิ่มพูน)', emoji: '🍀', parent: 'ปอนด์ - ภูวินทร์', trait: '', bio: 'มาสคอตประจำบ้าน ปอนด์ - ภูวินทร์', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'jaidee', name: 'JAIDEE (ใจดี)', emoji: '🌻', parent: 'จุง - ดัง', trait: '', bio: 'มาสคอตประจำบ้าน จุง - ดัง', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'tomafox', name: 'TOMAFOX (โทมะฟอกซ์)', emoji: '🦊', parent: 'ฟอส - บุ๊ค', trait: '', bio: 'มาสคอตประจำบ้าน ฟอส - บุ๊ค', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'avocean', name: 'AVOCEAN (อะโวเชี่ยน)', emoji: '🥑', parent: 'จิมมี่ - ซี', trait: '', bio: 'มาสคอตประจำบ้าน จิมมี่ - ซี', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'lookkhunnoo', name: 'LOOK KHUNNOO (ลูกคุณหนู)', emoji: '🎀', parent: 'เจมีไนน์ - โฟร์ท', trait: '', bio: 'มาสคอตประจำบ้าน เจมีไนน์ - โฟร์ท', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'samruay', name: 'SAMRUAY (สำรวย)', emoji: '🐾', parent: 'วินนี่ - สตางค์', trait: '', bio: 'มาสคอตประจำบ้าน วินนี่ - สตางค์', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'paody', name: 'PAODY (เปาดี้)', emoji: '🥟', parent: 'บุ๋น - เปรม', trait: '', bio: 'มาสคอตประจำบ้าน บุ๋น - เปรม', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'nongnooong', name: 'NONG NOOONG (น้องนุ่ง)', emoji: '🐣', parent: 'ซี - คีน', trait: '', bio: 'มาสคอตประจำบ้าน ซี - คีน', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'domiia', name: 'DOMIIA (โดเมียร์)', emoji: '🐶', parent: 'เพิร์ธ - แซนต้า', trait: '', bio: 'มาสคอตประจำบ้าน เพิร์ธ - แซนต้า', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'wesley', name: 'WESLEY (เวสลีย์)', emoji: '🐺', parent: 'วิลเลี่ยม - เอส', trait: '', bio: 'มาสคอตประจำบ้าน วิลเลี่ยม - เอส', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'jummo', name: 'JUMMO (จัมโม่)', emoji: '🐻', parent: 'จูเนียร์ - มาร์ค', trait: '', bio: 'มาสคอตประจำบ้าน จูเนียร์ - มาร์ค', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'guinzly', name: 'GUINZLY (กวินซ์ลี่)', emoji: '🦇', parent: 'จอส - กวิน', trait: '', bio: 'มาสคอตประจำบ้าน จอส - กวิน', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'momo', name: 'MOMO (โมโม่)', emoji: '🍑', parent: 'มาร์ค - โอม', trait: '', bio: 'มาสคอตประจำบ้าน มาร์ค - โอม', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'ceri', name: 'CERI (เซรี่)', emoji: '🍒', parent: 'อู๋ - บูม', trait: '', bio: 'มาสคอตประจำบ้าน อู๋ - บูม', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'rexxa', name: 'REXXA (เร็กซ์ซ่า)', emoji: '🦖', parent: 'เซิร์ฟ - จาว่า', trait: '', bio: 'มาสคอตประจำบ้าน เซิร์ฟ - จาว่า', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'ponpon', name: 'PONPON (ป้อนป้อน)', emoji: '🐰', parent: 'อัลมอนด์ - โปรเกรส', trait: '', bio: 'มาสคอตประจำบ้าน อัลมอนด์ - โปรเกรส', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'renjin', name: 'RENJIN (เร็นจิน)', emoji: '🔥', parent: 'ดิว - ตี๋', trait: '', bio: 'มาสคอตประจำบ้าน ดิว - ตี๋', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'tingting', name: 'TINGTING (ติงติง)', emoji: '🔔', parent: 'เทโช - ปิง', trait: '', bio: 'มาสคอตประจำบ้าน เทโช - ปิง', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'lume', name: 'LUME (ลูเม่)', emoji: '✨', parent: 'ลุค - มิค', trait: '', bio: 'มาสคอตประจำบ้าน ลุค - มิค', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'muvmuv', name: 'MUVMUV (เมิฟเมิฟ)', emoji: '💗', parent: 'มิ้ลค์ - เลิฟ', trait: '', bio: 'มาสคอตประจำบ้าน มิ้ลค์ - เลิฟ', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'lunar', name: 'LUNAR (ลูน่า)', emoji: '🌙', parent: 'น้ำตาล - ฟิล์ม', trait: '', bio: 'มาสคอตประจำบ้าน น้ำตาล - ฟิล์ม', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'any', name: 'ANY (เอนี่)', emoji: '🌸', parent: 'เอมี่ - บอนนี่', trait: '', bio: 'มาสคอตประจำบ้าน เอมี่ - บอนนี่', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'vimmy', name: 'VIMMY (วิมมี่)', emoji: '🍓', parent: 'วิว - มิ้ม', trait: '', bio: 'มาสคอตประจำบ้าน วิว - มิ้ม', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'jewel', name: 'JEWEL (เจเวล)', emoji: '💎', parent: 'แจน - จิงจิง', trait: '', bio: 'มาสคอตประจำบ้าน แจน - จิงจิง', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'metaa', name: 'METAA (เมต้า)', emoji: '🐰', parent: 'วิน เมธวิน', trait: '', bio: 'มาสคอตประจำตัว วิน เมธวิน', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'nilknhake', name: 'NILKNHAKE (นิลค์เนค)', emoji: '🎸', parent: 'นนน กรภัทร์', trait: '', bio: 'มาสคอตประจำตัว นนน กรภัทร์', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'smyle', name: 'SMYLE (สไมล์)', emoji: '😊', parent: 'สกาย วงศ์รวี', trait: '', bio: 'มาสคอตประจำตัว สกาย วงศ์รวี', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'neona', name: 'NEONA (นีโอน่า)', emoji: '🌟', parent: 'นานิ หิรัญกฤษฎ์', trait: '', bio: 'มาสคอตประจำตัว นานิ หิรัญกฤษฎ์', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'lykyou', name: 'LYKYOU (ไลก์ยู)', emoji: '🐺', parent: 'วง LYKN', trait: '', bio: 'มาสคอตประจำวง LYKN', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+      { id: 'flarey', name: 'FLAREY (แฟลรี่)', emoji: '🔥', parent: 'วง JASP.ER', trait: '', bio: 'มาสคอตประจำวง JASP.ER', image: '', socials: { x: '', ig: '', tiktok: '', yt: '' } },
+    ];
+
+    const SAMPLE_EVENTS = [
+      { id: 'ev1', title: 'Polcasan Greet & Meet หน้าตึก GMM', date: '2026-12-30', time: '14:00 - 15:30', location: 'GMM Grammy Place', mascotIds: ['polcasan'], visibility: 'open' },
+      { id: 'ev2', title: 'ไลฟ์สดส่งท้ายปีกับหลานๆ', date: '2026-12-31', time: '19:00 - 20:30', location: 'GMM HOUSE', mascotIds: ['polcasan'], visibility: 'open' },
+      { id: 'ev3', title: 'ถ่ายทำคอนเทนต์พิเศษต้อนรับปีใหม่', date: '2027-01-03', time: '10:00 - 12:00', location: 'Studio GMMTV', mascotIds: ['polcasan'], visibility: 'closed' },
+      { id: 'ev_lunar_1', title: 'LUNAR Mini Fan Sign หน้าตึก GMM', date: '2026-12-30', time: '16:00 - 17:30', location: 'GMM Grammy Place', mascotIds: ['lunar'], visibility: 'open', details: 'แจกลายเซ็นและถ่ายรูปใกล้ชิดกับน้องลูน่า', hashtags: '#LUNAR #NamtanFilm #GMMTV' },
+      { id: 'ev_lunar_2', title: 'Countdown Live with LUNAR', date: '2026-12-31', time: '21:00 - 22:30', location: 'GEMMHOUSE', mascotIds: ['lunar'], visibility: 'open', details: 'ไลฟ์สดเคาท์ดาวน์ส่งท้ายปีพร้อมกิจกรรมจับฉลากของขวัญ', hashtags: '#LUNAR #GEMMHOUSE #GMMTV' },
+      { id: 'ev_lunar_3', title: 'LUNAR New Year Special Photoshoot', date: '2027-01-01', time: '13:00 - 15:00', location: 'Studio GMMTV', mascotIds: ['lunar'], visibility: 'closed', details: 'ถ่ายแบบเซตพิเศษต้อนรับปีใหม่ 2027', hashtags: '#LUNAR #NamtanFilm' },
+      { id: 'ev_lunar_4', title: 'LUNAR Coffee & Talk @ GEMMHOUSE', date: '2027-01-02', time: '11:00 - 12:30', location: '2nd Floor, GMM Grammy Place', mascotIds: ['lunar'], visibility: 'open', details: 'พบปะพูดคุยสบายๆ พร้อมเมนูพิเศษประจำเดือน', hashtags: '#LUNAR #GEMMHOUSE #GMMCharacterFandom' },
+    ];
+
+    let mascots = [];
+    let events = [];
+    let isAdminMode = true;
+    let currentTab = 'mascots';
+    let currentScheduleView = 'list';
+    let selectedScheduleMascotIds = [];
+    let currentScheduleDate = new Date(2026, 11, 30);
+    let currentCalendarDate = new Date(2026, 11, 1);
+    let selectedCalendarDate = null;
+    let currentDetailMascotId = null;
+    let currentDetailScheduleView = 'list';
+    let currentDetailDate = new Date(2026, 11, 30);
+    let currentTheme = 'dark';
+    let customTheme = { ...DEFAULT_CUSTOM_THEME };
+    let gemmhouseMascotIds = [];
+    let gemmhouseVisits = [];
+    let gemmhouseAbout = DEFAULT_GEMMHOUSE_ABOUT;
+    let gemmhouseSocials = { ...DEFAULT_GEMMHOUSE_SOCIALS };
+    let bookmarkedMascotIds = [];
+    let currentTimeZoneMode = 'thailand'; // 'thailand' | 'local' | 'city'
+    let selectedCityTimeZone = 'Asia/Tokyo';
+    let currentLang = 'th'; // 'th' | 'en'
+
+    const I18N = {
+      th: {
+        modeAdmin: 'โหมดแอดมิน',
+        modeViewer: 'โหมดผู้ใช้งานทั่วไป',
+        installGuide: 'วิธีติดตั้ง',
+        viewAsUser: 'ดูหน้าผู้ใช้งาน',
+        backToAdmin: 'กลับโหมดแอดมิน',
+        logout: 'ออกจากระบบ',
+        addEvent: '+ เพิ่มงาน',
+        loadSample: 'โหลดข้อมูลตัวอย่าง',
+        heroSubtitle: 'รวมคิวงานของเหล่าหลานๆ ที่ตึก GMM',
+        tabHome: 'หน้าหลัก',
+        tabSchedule: 'ตารางงาน',
+        tabGemmhouse: 'GEMMHOUSE',
+        upcomingTitle: 'EVENT UPCOMING!',
+        upcomingSub: 'คิวงานตั้งแต่วันนี้ไปจนถึงอีก 3 วันข้างหน้า',
+        viewAll: 'ดูทั้งหมด →',
+        mascotsTitle: 'รู้จักเหล่าหลานๆ GMM',
+        mascotsSub: 'กดที่ชื่อหลานเพื่อดูประวัติและตารางงาน',
+        addMascot: '+ เพิ่มมาสคอต',
+        scheduleTitle: 'ตารางงานรวม',
+        scheduleSub: 'ดูคิวงานทั้งหมดแบบรายการ รายวัน รายสัปดาห์ หรือรายเดือน',
+        viewList: 'รายการ',
+        viewDay: 'รายวัน',
+        viewWeek: 'รายสัปดาห์',
+        viewMonth: 'รายเดือน',
+        searchPlaceholder: 'ค้นหาชื่องาน หรือสถานที่...',
+        allMascots: 'หลานๆ ทั้งหมด',
+        themeDark: 'ดาร์ก',
+        themeLight: 'ไลท์',
+        themeCustom: 'คัสตอม',
+        hintAdmin: 'โหมดแอดมิน — การแก้ไขบันทึกในเบราว์เซอร์อัตโนมัติ (localStorage)',
+        hintViewer: 'โหมดผู้ใช้งานทั่วไป — สามารถดูข้อมูลมาสคอตและตารางงานได้',
+      },
+      en: {
+        modeAdmin: 'Admin Mode',
+        modeViewer: 'Viewer Mode',
+        installGuide: 'Install',
+        viewAsUser: 'View as User',
+        backToAdmin: 'Back to Admin',
+        logout: 'Logout',
+        addEvent: '+ Add Event',
+        loadSample: 'Load Sample Data',
+        heroSubtitle: 'All schedules of GMM mascots at GMM Grammy Place',
+        tabHome: 'Home',
+        tabSchedule: 'Schedule',
+        tabGemmhouse: 'GEMMHOUSE',
+        upcomingTitle: 'EVENT UPCOMING!',
+        upcomingSub: 'Events from today through the next 3 days',
+        viewAll: 'View all →',
+        mascotsTitle: 'Meet the GMM Mascots',
+        mascotsSub: 'Tap a mascot to view profile and schedule',
+        addMascot: '+ Add Mascot',
+        scheduleTitle: 'All Schedules',
+        scheduleSub: 'View events by list, day, week, or month',
+        viewList: 'List',
+        viewDay: 'Day',
+        viewWeek: 'Week',
+        viewMonth: 'Month',
+        searchPlaceholder: 'Search event title or location...',
+        allMascots: 'All Mascots',
+        themeDark: 'Dark',
+        themeLight: 'Light',
+        themeCustom: 'Custom',
+        hintAdmin: 'Admin Mode — Changes are saved automatically in your browser (localStorage)',
+        hintViewer: 'Viewer Mode — Browse mascot profiles and schedules',
+      }
+    };
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.th[key] || key;
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang;
+      const langLabel = document.getElementById('langToggleLabel');
+      if (langLabel) langLabel.textContent = currentLang === 'th' ? 'TH' : 'EN';
+
+      const setTxt = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      setTxt('modeStatusText', isAdminMode ? t('modeAdmin') : t('modeViewer'));
+      setTxt('toggleModeBtn', isAdminMode ? t('viewAsUser') : t('backToAdmin'));
+      setTxt('modeHintText', isAdminMode ? t('hintAdmin') : t('hintViewer'));
+      setTxt('tabBtnMascots', t('tabHome'));
+      setTxt('tabBtnSchedule', t('tabSchedule'));
+      setTxt('tabBtnGemmhouse', t('tabGemmhouse'));
+      setTxt('addMascotBtn', t('addMascot'));
+      setTxt('viewBtnList', t('viewList'));
+      setTxt('viewBtnDay', t('viewDay'));
+      setTxt('viewBtnWeek', t('viewWeek'));
+      setTxt('viewBtnCal', t('viewMonth'));
+
+      const installBtnSpan = document.querySelector('#installGuideBtn span:last-child');
+      if (installBtnSpan) installBtnSpan.textContent = t('installGuide');
+
+      const searchInput = document.getElementById('scheduleSearch');
+      if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+
+      const themeLabelEl = document.getElementById('themeLabel');
+      if (themeLabelEl) {
+        const tm = { dark: t('themeDark'), light: t('themeLight'), custom: t('themeCustom') };
+        themeLabelEl.textContent = tm[currentTheme] || t('themeDark');
+      }
+
+      const heroSub = document.querySelector('section.hero-gradient p');
+      if (heroSub) heroSub.textContent = t('heroSubtitle');
+      const heroBtns = document.querySelectorAll('#heroAdminButtons button');
+      if (heroBtns[0]) heroBtns[0].textContent = t('addEvent');
+      if (heroBtns[1]) heroBtns[1].textContent = t('loadSample');
+
+      const mascotHeading = document.querySelector('#tabContentMascots h2.text-xl, #tabContentMascots h2.text-2xl');
+      if (mascotHeading) mascotHeading.textContent = t('mascotsTitle');
+
+      const schedHeading = document.querySelector('#tabContentSchedule h2');
+      if (schedHeading) schedHeading.textContent = t('scheduleTitle');
+      const schedSub = document.querySelector('#tabContentSchedule p.text-gray-400');
+      if (schedSub) schedSub.textContent = t('scheduleSub');
+
+      const upcomingSub = document.querySelector('#upcomingHighlightsSection p.text-gray-400');
+      if (upcomingSub) upcomingSub.textContent = t('upcomingSub');
+      const viewAllBtn = document.querySelector('#upcomingHighlightsSection button.text-\\[\\#f48fb1\\]');
+      if (viewAllBtn) viewAllBtn.textContent = t('viewAll');
+
+      updateScheduleMascotFilterLabel();
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'th' ? 'en' : 'th';
+      localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+      applyLanguage();
+      populateMascotDropdowns();
+      renderMascots();
+      renderSchedule();
+      showToast(currentLang === 'th' ? 'เปลี่ยนภาษาเป็นภาษาไทยแล้ว' : 'Switched language to English');
+    }
+
+    function loadLanguage() {
+      const saved = localStorage.getItem(STORAGE_KEY_LANG);
+      currentLang = saved === 'en' ? 'en' : 'th';
+      applyLanguage();
+    }
+
+    function getActiveTimeZone() {
+      if (currentTimeZoneMode === 'local') {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok';
+      }
+      if (currentTimeZoneMode === 'city') {
+        return selectedCityTimeZone || 'Asia/Tokyo';
+      }
+      return 'Asia/Bangkok';
+    }
+
+    function getShortOffset(tz) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' }).formatToParts(new Date());
+        const offsetPart = parts.find(p => p.type === 'timeZoneName')?.value || 'GMT+7';
+        return offsetPart.replace('GMT', '').replace(/^(\+|-)(\d)$/, '$10$2:00').replace(/^(\+|-)(\d{2})$/, '$1$2:00');
+      } catch {
+        return '+07:00';
+      }
+    }
+
+    function formatEventDateTime(dateStr, timeRangeStr) {
+      if (!dateStr) return { date: '', time: timeRangeStr || '' };
+      const targetTZ = getActiveTimeZone();
+      if (targetTZ === 'Asia/Bangkok') {
+        return { date: dateStr, time: timeRangeStr || '' };
+      }
+      if (!timeRangeStr || !timeRangeStr.trim()) {
+        return { date: dateStr, time: '' };
+      }
+
+      const convertSingle = (t) => {
+        const m = t.trim().match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return { date: dateStr, time: t.trim() };
+        const iso = `${dateStr}T${m[1].padStart(2, '0')}:${m[2]}:00+07:00`;
+        const dObj = new Date(iso);
+        if (isNaN(dObj.getTime())) return { date: dateStr, time: t.trim() };
+        const fmtDate = new Intl.DateTimeFormat('en-CA', { timeZone: targetTZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(dObj);
+        const fmtTime = new Intl.DateTimeFormat('en-GB', { timeZone: targetTZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(dObj);
+        return { date: fmtDate, time: fmtTime };
+      };
+
+      const parts = timeRangeStr.split('-').map(s => s.trim());
+      if (parts.length === 2) {
+        const s = convertSingle(parts[0]);
+        const e = convertSingle(parts[1]);
+        return { date: s.date, time: `${s.time} - ${e.time}` };
+      }
+      return convertSingle(parts[0]);
+    }
+
+    function updateTimeZoneUI() {
+      const tz = getActiveTimeZone();
+      const offset = getShortOffset(tz);
+      const btnLabel = document.getElementById('timeZoneBtnLabel');
+      if (btnLabel) {
+        if (currentTimeZoneMode === 'thailand') {
+          btnLabel.textContent = 'TH (+07:00)';
+        } else if (currentTimeZoneMode === 'local') {
+          btnLabel.textContent = `My Time (${offset})`;
+        } else {
+          const cityName = tz.split('/').pop().replace(/_/g, ' ');
+          btnLabel.textContent = `${cityName} (${offset})`;
+        }
+      }
+
+      const localTZ = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok';
+      const localSub = document.getElementById('tzLocalSubText');
+      if (localSub) localSub.textContent = `ตามอุปกรณ์ (${localTZ})`;
+      const localBadge = document.getElementById('tzLocalOffsetBadge');
+      if (localBadge) localBadge.textContent = getShortOffset(localTZ);
+      const cityBadge = document.getElementById('tzCityOffsetBadge');
+      if (cityBadge) cityBadge.textContent = getShortOffset(selectedCityTimeZone);
+
+      const citySelect = document.getElementById('tzCitySelect');
+      if (citySelect) citySelect.value = selectedCityTimeZone;
+
+      const optMap = {
+        thailand: document.getElementById('tzOptThailand'),
+        local: document.getElementById('tzOptLocal'),
+        city: document.getElementById('tzOptCity'),
+      };
+      Object.entries(optMap).forEach(([k, el]) => {
+        if (!el) return;
+        el.className = k === currentTimeZoneMode
+          ? 'p-3.5 rounded-2xl border-2 border-[#f48fb1] bg-[#24242b] text-left transition cursor-pointer flex items-center justify-between gap-2'
+          : 'p-3.5 rounded-2xl border border-white/10 bg-[#121215] text-left transition cursor-pointer hover:border-[#f48fb1]/60 flex items-center justify-between gap-2';
+      });
+
+      const pickerWrap = document.getElementById('tzCityPickerWrap');
+      if (pickerWrap) pickerWrap.classList.toggle('hidden', currentTimeZoneMode !== 'city');
+
+      const liveEl = document.getElementById('tzLivePreview');
+      if (liveEl) {
+        try {
+          liveEl.textContent = new Intl.DateTimeFormat('th-TH', {
+            timeZone: tz,
+            dateStyle: 'medium',
+            timeStyle: 'short',
+          }).format(new Date()) + ` (${offset})`;
+        } catch {
+          liveEl.textContent = offset;
+        }
+      }
+    }
+
+    function openTimeZoneModal() {
+      updateTimeZoneUI();
+      openModal('timeZoneModal');
+    }
+
+    function setTimeZoneMode(mode) {
+      currentTimeZoneMode = mode;
+      localStorage.setItem(STORAGE_KEY_TIMEZONE_MODE, mode);
+      updateTimeZoneUI();
+      renderMascots();
+      renderSchedule();
+      const detailModal = document.getElementById('mascotDetailModal');
+      if (detailModal && !detailModal.classList.contains('hidden')) {
+        renderDetailSchedule();
+      }
+      const labelMap = { thailand: 'Thailand only', local: 'My Time', city: 'Pick a City' };
+      showToast(`เปลี่ยนเขตเวลาเป็น ${labelMap[mode]} แล้ว`);
+    }
+
+    function changeSelectedCityTZ(tz) {
+      selectedCityTimeZone = tz;
+      localStorage.setItem(STORAGE_KEY_TIMEZONE_CITY, tz);
+      currentTimeZoneMode = 'city';
+      localStorage.setItem(STORAGE_KEY_TIMEZONE_MODE, 'city');
+      updateTimeZoneUI();
+      renderMascots();
+      renderSchedule();
+      const detailModal = document.getElementById('mascotDetailModal');
+      if (detailModal && !detailModal.classList.contains('hidden')) {
+        renderDetailSchedule();
+      }
+      showToast(`เปลี่ยนเมืองเป็น ${tz.split('/').pop().replace(/_/g, ' ')} แล้ว`);
+    }
+
+    function loadTimeZoneSettings() {
+      const savedMode = localStorage.getItem(STORAGE_KEY_TIMEZONE_MODE);
+      const savedCity = localStorage.getItem(STORAGE_KEY_TIMEZONE_CITY);
+      if (['thailand', 'local', 'city'].includes(savedMode)) currentTimeZoneMode = savedMode;
+      if (savedCity) selectedCityTimeZone = savedCity;
+      updateTimeZoneUI();
+    }
+
+    function loadData() {
+      try {
+        const savedMascots = localStorage.getItem(STORAGE_KEY_MASCOTS);
+        const savedEvents = localStorage.getItem(STORAGE_KEY_EVENTS);
+        const savedGemm = localStorage.getItem(STORAGE_KEY_GEMMHOUSE_IDS);
+        const savedVisits = localStorage.getItem(STORAGE_KEY_GEMMHOUSE_VISITS);
+        const savedAbout = localStorage.getItem(STORAGE_KEY_GEMMHOUSE_ABOUT);
+        const savedSocials = localStorage.getItem(STORAGE_KEY_GEMMHOUSE_SOCIALS);
+        const savedBookmarks = localStorage.getItem(STORAGE_KEY_BOOKMARKS);
+        mascots = savedMascots ? JSON.parse(savedMascots) : [...SAMPLE_MASCOTS];
+        const kingmanIdx = mascots.findIndex(m => m.id === 'kingman');
+        if (kingmanIdx >= 0 && !mascots[kingmanIdx].birthday) {
+          mascots[kingmanIdx].birthday = '30 ธันวาคม 2569';
+          localStorage.setItem(STORAGE_KEY_MASCOTS, JSON.stringify(mascots));
+        }
+        events = savedEvents ? JSON.parse(savedEvents) : [...SAMPLE_EVENTS];
+        const sampleLunarIds = ['ev_lunar_1', 'ev_lunar_2', 'ev_lunar_3', 'ev_lunar_4'];
+        if (!events.some(ev => sampleLunarIds.includes(ev.id))) {
+          events = [...events, ...SAMPLE_EVENTS.filter(ev => sampleLunarIds.includes(ev.id))];
+          localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(events));
+        }
+        gemmhouseMascotIds = savedGemm ? JSON.parse(savedGemm) : ['polcasan'];
+        gemmhouseAbout = savedAbout !== null ? savedAbout : DEFAULT_GEMMHOUSE_ABOUT;
+        gemmhouseSocials = savedSocials ? { ...DEFAULT_GEMMHOUSE_SOCIALS, ...JSON.parse(savedSocials) } : { ...DEFAULT_GEMMHOUSE_SOCIALS };
+        gemmhouseVisits = savedVisits ? JSON.parse(savedVisits) : [
+          { id: 'gv_default', date: '2026-12-30', mascotIds: ['polcasan', 'kingman', 'babii'] }
+        ];
+        bookmarkedMascotIds = savedBookmarks ? JSON.parse(savedBookmarks) : [];
+      } catch {
+        mascots = [...SAMPLE_MASCOTS];
+        events = [...SAMPLE_EVENTS];
+        gemmhouseMascotIds = ['polcasan'];
+        gemmhouseVisits = [
+          { id: 'gv_default', date: '2026-12-30', mascotIds: ['polcasan', 'kingman', 'babii'] }
+        ];
+        bookmarkedMascotIds = [];
+      }
+      populateMascotDropdowns();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY_MASCOTS, JSON.stringify(mascots));
+      localStorage.setItem(STORAGE_KEY_EVENTS, JSON.stringify(events));
+      populateMascotDropdowns();
+    }
+
+    function getEventMascotIds(ev) {
+      if (!ev) return [];
+      if (Array.isArray(ev.mascotIds)) return ev.mascotIds.filter(Boolean);
+      if (ev.mascotId) return [ev.mascotId];
+      return [];
+    }
+
+    function resetSampleData() {
+      mascots = [...SAMPLE_MASCOTS];
+      events = [...SAMPLE_EVENTS];
+      saveData();
+      renderMascots();
+      renderSchedule();
+      showToast('โหลดข้อมูลตัวอย่างเรียบร้อยแล้ว');
+    }
+
+    function populateMascotDropdowns() {
+      const pageSel = document.getElementById('mascotPageFilter');
+      const prevPage = pageSel ? pageSel.value : 'all';
+      const opts = '<option value="all">หลานๆ ทั้งหมด</option>' +
+        mascots.map(m => `<option value="${m.id}">${m.emoji || '✨'} ${m.name}</option>`).join('');
+      if (pageSel) { pageSel.innerHTML = opts; pageSel.value = mascots.some(m => m.id === prevPage) ? prevPage : 'all'; }
+
+      selectedScheduleMascotIds = selectedScheduleMascotIds.filter(id => mascots.some(m => m.id === id));
+      renderScheduleMascotChecklist();
+      updateScheduleMascotFilterLabel();
+    }
+
+    function toggleScheduleMascotDropdown(e) {
+      if (e) e.stopPropagation();
+      const dd = document.getElementById('scheduleMascotDropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+
+    function renderScheduleMascotChecklist() {
+      const box = document.getElementById('scheduleMascotChecklist');
+      if (!box) return;
+      box.innerHTML = mascots.map(m => {
+        const checked = selectedScheduleMascotIds.includes(m.id);
+        return `
+          <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-white/5 cursor-pointer text-xs text-gray-200">
+            <input type="checkbox" value="${m.id}" ${checked ? 'checked' : ''} onchange="toggleScheduleMascotSelection('${m.id}')" class="accent-[#f48fb1]" />
+            <span class="text-base leading-none">${m.emoji || '✨'}</span>
+            <span class="truncate">${m.name}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleScheduleMascotSelection(id) {
+      if (selectedScheduleMascotIds.includes(id)) {
+        selectedScheduleMascotIds = selectedScheduleMascotIds.filter(x => x !== id);
+      } else {
+        selectedScheduleMascotIds.push(id);
+      }
+      updateScheduleMascotFilterLabel();
+      renderSchedule();
+    }
+
+    function clearScheduleMascotFilter() {
+      selectedScheduleMascotIds = [];
+      renderScheduleMascotChecklist();
+      updateScheduleMascotFilterLabel();
+      renderSchedule();
+    }
+
+    function updateScheduleMascotFilterLabel() {
+      const labelEl = document.getElementById('scheduleMascotFilterLabel');
+      if (!labelEl) return;
+      if (selectedScheduleMascotIds.length === 0) {
+        labelEl.textContent = 'หลานๆ ทั้งหมด';
+        return;
+      }
+      const emojis = selectedScheduleMascotIds
+        .map(id => mascots.find(m => m.id === id)?.emoji || '✨')
+        .join(' ');
+      labelEl.textContent = `${emojis} (${selectedScheduleMascotIds.length})`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function toggleAdminMode() {
+      isAdminMode = !isAdminMode;
+      document.getElementById('modeStatusText').textContent = isAdminMode ? 'โหมดแอดมิน' : 'โหมดผู้ใช้งานทั่วไป';
+      document.getElementById('modeSubText').textContent = isAdminMode ? 'admin' : 'viewer';
+      document.getElementById('toggleModeBtn').textContent = isAdminMode ? 'ดูหน้าผู้ใช้งาน' : 'กลับโหมดแอดมิน';
+      document.getElementById('heroAdminButtons').classList.toggle('hidden', !isAdminMode);
+      document.getElementById('addMascotBtn').classList.toggle('hidden', !isAdminMode);
+      const editGemmBtn = document.getElementById('editGemmhouseBtn');
+      if (editGemmBtn) editGemmBtn.classList.toggle('hidden', !isAdminMode);
+      const editAboutBtn = document.getElementById('editGemmhouseAboutBtn');
+      if (editAboutBtn) editAboutBtn.classList.toggle('hidden', !isAdminMode);
+      document.getElementById('modeHintText').textContent = isAdminMode
+        ? 'โหมดแอดมิน — การแก้ไขบันทึกในเบราว์เซอร์อัตโนมัติ (localStorage)'
+        : 'โหมดผู้ใช้งานทั่วไป — สามารถดูข้อมูลมาสคอตและตารางงานได้';
+      renderMascots();
+      renderSchedule();
+      renderGemmhouseEvents();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabContentMascots').classList.toggle('hidden', tab !== 'mascots');
+      document.getElementById('tabContentSchedule').classList.toggle('hidden', tab !== 'schedule');
+      document.getElementById('tabContentGemmhouse').classList.toggle('hidden', tab !== 'gemmhouse');
+
+      const activeClass = 'pb-3 text-sm sm:text-base font-display font-semibold border-b-2 border-[#f48fb1] text-white transition cursor-pointer whitespace-nowrap';
+      const inactiveClass = 'pb-3 text-sm sm:text-base font-display font-semibold border-b-2 border-transparent text-gray-400 hover:text-gray-200 transition cursor-pointer whitespace-nowrap';
+
+      document.getElementById('tabBtnMascots').className = tab === 'mascots' ? activeClass : inactiveClass;
+      document.getElementById('tabBtnSchedule').className = tab === 'schedule' ? activeClass : inactiveClass;
+      document.getElementById('tabBtnGemmhouse').className = tab === 'gemmhouse' ? activeClass : inactiveClass;
+
+      if (tab === 'schedule') renderSchedule();
+      if (tab === 'gemmhouse') renderGemmhouseEvents();
+    }
+
+    function renderGemmhouseEvents() {
+      const aboutTextEl = document.getElementById('gemmhouseAboutText');
+      if (aboutTextEl) aboutTextEl.textContent = gemmhouseAbout;
+      const editAboutBtn = document.getElementById('editGemmhouseAboutBtn');
+      if (editAboutBtn) editAboutBtn.classList.toggle('hidden', !isAdminMode);
+
+      const socialEl = document.getElementById('gemmhouseSocialLinks');
+      if (socialEl) {
+        const links = [
+          { icon: '𝕏', label: 'X', url: gemmhouseSocials.x },
+          { icon: '🎵', label: 'TikTok', url: gemmhouseSocials.tiktok },
+          { icon: '📸', label: 'Instagram', url: gemmhouseSocials.ig },
+          { icon: '📘', label: 'Facebook', url: gemmhouseSocials.fb },
+        ].filter(item => item.url && item.url.trim() !== '');
+        if (links.length === 0) {
+          socialEl.innerHTML = '<span class="text-xs text-gray-500">ยังไม่มีลิงก์ช่องทางการติดต่อ</span>';
+        } else {
+          socialEl.innerHTML = links.map(item => `
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#24242b] hover:bg-white/10 text-xs sm:text-sm text-gray-200 border border-white/10 transition flex items-center gap-1.5">
+              <span>${item.icon}</span><span>${item.label}</span>
+            </a>
+          `).join('');
+        }
+      }
+
+      const visitsEl = document.getElementById('gemmhouseVisitsList');
+      const editBtn = document.getElementById('editGemmhouseBtn');
+      if (editBtn) editBtn.classList.toggle('hidden', !isAdminMode);
+
+      if (visitsEl) {
+        const sorted = [...gemmhouseVisits].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        if (sorted.length === 0) {
+          visitsEl.innerHTML = `<div class="text-center py-8 text-xs text-gray-400 bg-[#121215] rounded-2xl border border-dashed border-white/10">ยังไม่มีรายการหลานเข้า GEMMHOUSE กด "+ เพิ่มวันที่เข้า" เพื่อเพิ่มรายการ</div>`;
+        } else {
+          visitsEl.innerHTML = sorted.map(visit => {
+            const dateText = visit.date
+              ? new Date(visit.date + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+              : 'ไม่ระบุวันที่';
+
+            const slots = [0, 1, 2].map(i => {
+              const mid = (visit.mascotIds || [])[i];
+              const m = mid ? mascots.find(x => x.id === mid) : null;
+              if (!m) {
+                return `
+                  <div class="flex flex-col items-center gap-2.5">
+                    <div class="w-full max-w-[190px] aspect-[3/3.4] rounded-t-full bg-slate-300/15 border border-dashed border-white/20 flex items-center justify-center text-gray-500 text-2xl">
+                      +
+                    </div>
+                    <div class="text-sm text-gray-500 font-medium text-center">ว่าง</div>
+                  </div>
+                `;
+              }
+              const avatar = m.image
+                ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${m.emoji || '✨'}';" />`
+                : `<span class="text-5xl sm:text-6xl">${m.emoji || '✨'}</span>`;
+              return `
+                <div onclick="openMascotDetail('${m.id}')" class="flex flex-col items-center gap-2.5 cursor-pointer group">
+                  <div class="w-full max-w-[190px] aspect-[3/3.4] rounded-t-full bg-[#cbd5e1] overflow-hidden flex items-center justify-center border-2 border-transparent group-hover:border-[#f48fb1] transition shadow-md">
+                    ${avatar}
+                  </div>
+                  <div class="text-sm font-display font-semibold text-white text-center group-hover:text-[#f48fb1] transition line-clamp-1">${m.name}</div>
+                </div>
+              `;
+            }).join('');
+
+            const adminBtns = isAdminMode
+              ? `<div class="flex items-center gap-1.5">
+                  <button onclick="openGemmhouseModal('${visit.id}')" class="px-2.5 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-[11px] text-gray-200 border border-white/10 cursor-pointer">✏️ แก้ไข</button>
+                  <button onclick="deleteGemmhouseVisit('${visit.id}')" class="px-2.5 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-[11px] text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+                </div>`
+              : '';
+
+            const stampIds = Array.isArray(visit.stampMascotIds)
+              ? visit.stampMascotIds
+              : (visit.stampMascotId ? [visit.stampMascotId] : []);
+            const stampMascots = stampIds.map(id => mascots.find(x => x.id === id)).filter(Boolean);
+            const stampSection = stampMascots.length > 0
+              ? `<div class="pt-3 mt-1 border-t border-white/10 flex flex-wrap items-center gap-2">
+                  <span class="text-xs text-gray-400 font-medium">💮 ตราปั้มประจำวัน:</span>
+                  ${stampMascots.map(sm => `
+                    <span onclick="openMascotDetail('${sm.id}')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-medium cursor-pointer hover:bg-amber-500/25 transition">
+                      <span>${sm.emoji || '✨'}</span>
+                      <span>${sm.name}</span>
+                    </span>
+                  `).join('')}
+                </div>`
+              : '';
+
+            return `
+              <div class="bg-[#121215] border border-white/10 rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-white/10">
+                  <div class="text-sm sm:text-base font-display font-semibold text-[#f48fb1]">📅 ${dateText}</div>
+                  ${adminBtns}
+                </div>
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 items-end pt-1">
+                  ${slots}
+                </div>
+                ${stampSection}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function openGemmhouseModal(visitId = null) {
+      const optionsHtml = '<option value="">-- ไม่เลือก --</option>' +
+        mascots.map(m => `<option value="${m.id}">${m.emoji || '✨'} ${m.name}</option>`).join('');
+
+      const s1 = document.getElementById('gemmhouseSlot1');
+      const s2 = document.getElementById('gemmhouseSlot2');
+      const s3 = document.getElementById('gemmhouseSlot3');
+      const st1 = document.getElementById('gemmhouseStamp1');
+      const st2 = document.getElementById('gemmhouseStamp2');
+      const st3 = document.getElementById('gemmhouseStamp3');
+      s1.innerHTML = optionsHtml;
+      s2.innerHTML = optionsHtml;
+      s3.innerHTML = optionsHtml;
+      st1.innerHTML = optionsHtml;
+      st2.innerHTML = optionsHtml;
+      st3.innerHTML = optionsHtml;
+
+      const existing = visitId ? gemmhouseVisits.find(v => v.id === visitId) : null;
+      const existingStamps = existing
+        ? (Array.isArray(existing.stampMascotIds) ? existing.stampMascotIds : (existing.stampMascotId ? [existing.stampMascotId] : []))
+        : [];
+      document.getElementById('gemmhouseModalTitle').textContent = existing ? '✏️ แก้ไขวันหลานเข้า GEMMHOUSE' : '🏠 เพิ่มวันหลานเข้า GEMMHOUSE';
+      document.getElementById('gemmhouseVisitId').value = existing ? existing.id : '';
+      document.getElementById('gemmhouseVisitDate').value = existing ? existing.date : new Date().toISOString().split('T')[0];
+      s1.value = existing?.mascotIds?.[0] || '';
+      s2.value = existing?.mascotIds?.[1] || '';
+      s3.value = existing?.mascotIds?.[2] || '';
+      st1.value = existingStamps[0] || '';
+      st2.value = existingStamps[1] || '';
+      st3.value = existingStamps[2] || '';
+
+      openModal('gemmhouseSelectModal');
+    }
+
+    function saveGemmhouseVisit(e) {
+      e.preventDefault();
+      const id = document.getElementById('gemmhouseVisitId').value || 'gv_' + Date.now();
+      const date = document.getElementById('gemmhouseVisitDate').value;
+      const mascotIds = [
+        document.getElementById('gemmhouseSlot1').value,
+        document.getElementById('gemmhouseSlot2').value,
+        document.getElementById('gemmhouseSlot3').value,
+      ].filter(Boolean);
+      const stampMascotIds = [
+        document.getElementById('gemmhouseStamp1').value,
+        document.getElementById('gemmhouseStamp2').value,
+        document.getElementById('gemmhouseStamp3').value,
+      ].filter(Boolean);
+
+      if (mascotIds.length === 0) {
+        showToast('กรุณาเลือกหลานอย่างน้อย 1 คนครับ');
+        return;
+      }
+
+      const idx = gemmhouseVisits.findIndex(v => v.id === id);
+      if (idx >= 0) gemmhouseVisits[idx] = { id, date, mascotIds, stampMascotIds };
+      else gemmhouseVisits.push({ id, date, mascotIds, stampMascotIds });
+
+      localStorage.setItem(STORAGE_KEY_GEMMHOUSE_VISITS, JSON.stringify(gemmhouseVisits));
+      renderGemmhouseEvents();
+      closeModal('gemmhouseSelectModal');
+      showToast('บันทึกวันหลานเข้า GEMMHOUSE เรียบร้อยแล้ว');
+    }
+
+    function deleteGemmhouseVisit(visitId) {
+      gemmhouseVisits = gemmhouseVisits.filter(v => v.id !== visitId);
+      localStorage.setItem(STORAGE_KEY_GEMMHOUSE_VISITS, JSON.stringify(gemmhouseVisits));
+      renderGemmhouseEvents();
+      showToast('ลบรายการเรียบร้อยแล้ว');
+    }
+
+    function openGemmhouseAboutModal() {
+      document.getElementById('gemmhouseAboutInput').value = gemmhouseAbout;
+      document.getElementById('gemmhouseSocialX').value = gemmhouseSocials.x || '';
+      document.getElementById('gemmhouseSocialTikTok').value = gemmhouseSocials.tiktok || '';
+      document.getElementById('gemmhouseSocialIG').value = gemmhouseSocials.ig || '';
+      document.getElementById('gemmhouseSocialFB').value = gemmhouseSocials.fb || '';
+      openModal('gemmhouseAboutModal');
+    }
+
+    function saveGemmhouseAbout(e) {
+      e.preventDefault();
+      gemmhouseAbout = document.getElementById('gemmhouseAboutInput').value.trim();
+      gemmhouseSocials = {
+        x: document.getElementById('gemmhouseSocialX').value.trim(),
+        tiktok: document.getElementById('gemmhouseSocialTikTok').value.trim(),
+        ig: document.getElementById('gemmhouseSocialIG').value.trim(),
+        fb: document.getElementById('gemmhouseSocialFB').value.trim(),
+      };
+      localStorage.setItem(STORAGE_KEY_GEMMHOUSE_ABOUT, gemmhouseAbout);
+      localStorage.setItem(STORAGE_KEY_GEMMHOUSE_SOCIALS, JSON.stringify(gemmhouseSocials));
+      renderGemmhouseEvents();
+      closeModal('gemmhouseAboutModal');
+      showToast('บันทึกข้อมูลเกี่ยวกับ GEMMHOUSE เรียบร้อยแล้ว');
+    }
+
+    // ==================== ฟอร์มเพิ่ม/แก้ไขมาสคอต ====================
+    let formParents = [];
+    let formFavorites = [];
+    const THAI_MONTHS = [
+      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+    ];
+
+    function initBirthdayDropdowns() {
+      const daySel = document.getElementById('mascotBirthDay');
+      const monthSel = document.getElementById('mascotBirthMonth');
+      const yearSel = document.getElementById('mascotBirthYear');
+      if (!daySel || !monthSel || !yearSel) return;
+      if (daySel.options.length > 0) return;
+
+      daySel.innerHTML = '<option value="">วัน</option>' +
+        Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('');
+
+      monthSel.innerHTML = '<option value="">เดือน</option>' +
+        THAI_MONTHS.map(m => `<option value="${m}">${m}</option>`).join('');
+
+      const currentBE = new Date().getFullYear() + 543;
+      let yearOpts = '<option value="">พ.ศ.</option>';
+      for (let y = currentBE + 2; y >= currentBE - 60; y--) {
+        yearOpts += `<option value="${y}">พ.ศ. ${y}</option>`;
+      }
+      yearSel.innerHTML = yearOpts;
+    }
+
+    function setBirthdayDropdowns(birthdayText) {
+      initBirthdayDropdowns();
+      const daySel = document.getElementById('mascotBirthDay');
+      const monthSel = document.getElementById('mascotBirthMonth');
+      const yearSel = document.getElementById('mascotBirthYear');
+      if (!daySel || !monthSel || !yearSel) return;
+      daySel.value = '';
+      monthSel.value = '';
+      yearSel.value = '';
+      if (!birthdayText || !birthdayText.trim()) return;
+
+      const text = birthdayText.trim();
+      const dayMatch = text.match(/^\s*(\d{1,2})\b/);
+      if (dayMatch) daySel.value = String(parseInt(dayMatch[1], 10));
+
+      const matchedMonth = THAI_MONTHS.find(m => text.includes(m));
+      if (matchedMonth) monthSel.value = matchedMonth;
+
+      const yearMatch = text.match(/(\d{4})/);
+      if (yearMatch) {
+        let y = parseInt(yearMatch[1], 10);
+        if (y < 2400) y += 543;
+        yearSel.value = String(y);
+      }
+    }
+
+    function getBirthdayFromDropdowns() {
+      const d = document.getElementById('mascotBirthDay')?.value || '';
+      const m = document.getElementById('mascotBirthMonth')?.value || '';
+      const y = document.getElementById('mascotBirthYear')?.value || '';
+      const parts = [];
+      if (d) parts.push(d);
+      if (m) parts.push(m);
+      if (y) parts.push(y);
+      return parts.join(' ');
+    }
+
+    function renderFavoritesFormList() {
+      const container = document.getElementById('favoritesFormList');
+      if (!container) return;
+      if (formFavorites.length === 0) {
+        container.innerHTML = '<div class="text-[11px] text-gray-500 text-center py-2">กด "+ เพิ่มของโปรด" เพื่อเพิ่มรายการ (สูงสุด 10 อัน)</div>';
+        return;
+      }
+      container.innerHTML = formFavorites.map((item, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="text" value="${(item || '').replace(/"/g, '&quot;')}" oninput="formFavorites[${idx}] = this.value" placeholder="ของโปรดอันที่ ${idx + 1}"
+            class="flex-1 px-3 py-1.5 rounded-xl bg-[#1a1a1f] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+          <button type="button" onclick="removeFavoriteRow(${idx})" class="w-7 h-7 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs flex items-center justify-center cursor-pointer shrink-0">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addFavoriteRow() {
+      if (formFavorites.length >= 10) {
+        showToast('เพิ่มของโปรดได้สูงสุด 10 อันครับ');
+        return;
+      }
+      formFavorites.push('');
+      renderFavoritesFormList();
+    }
+
+    function removeFavoriteRow(idx) {
+      formFavorites.splice(idx, 1);
+      renderFavoritesFormList();
+    }
+
+    function renderParentsFormList() {
+      const container = document.getElementById('parentsFormList');
+      if (!container) return;
+      if (formParents.length === 0) {
+        container.innerHTML = '<div class="text-[11px] text-gray-500 text-center py-2">กด "+ เพิ่มผู้ปกครอง" เพื่อเพิ่มรายชื่อและรูปภาพ (สูงสุด 8 คน)</div>';
+        return;
+      }
+      container.innerHTML = formParents.map((p, idx) => `
+        <div class="flex items-center gap-2 bg-[#1a1a1f] p-2 rounded-xl border border-white/10">
+          <div class="w-10 h-10 rounded-full bg-[#24242b] border border-white/10 overflow-hidden flex items-center justify-center shrink-0 text-sm">
+            ${p.image ? `<img src="${p.image}" alt="" class="w-full h-full object-cover" />` : '👤'}
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <input type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" oninput="formParents[${idx}].name = this.value" placeholder="ชื่อเล่นผู้ปกครองคนที่ ${idx + 1}"
+              class="w-full px-2.5 py-1 rounded-lg bg-[#121215] border border-white/10 text-xs text-white focus:outline-none focus:border-[#f48fb1]" />
+            <input type="text" value="${(p.fullName || '').replace(/"/g, '&quot;')}" oninput="formParents[${idx}].fullName = this.value" placeholder="ชื่อ-นามสกุล ผู้ปกครองคนที่ ${idx + 1}"
+              class="w-full px-2.5 py-1 rounded-lg bg-[#121215] border border-white/10 text-[11px] text-gray-200 focus:outline-none focus:border-[#f48fb1]" />
+            <div class="flex items-center gap-1.5">
+              <label class="px-2 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[10px] text-gray-200 border border-white/10 cursor-pointer shrink-0">
+                อัปโหลดรูป
+                <input type="file" accept="image/*" onchange="handleDynamicParentFile(event, ${idx})" class="hidden" />
+              </label>
+              <input type="url" value="${(p.image && p.image.startsWith('http')) ? p.image : ''}" oninput="formParents[${idx}].image = this.value.trim(); renderParentsFormList();" placeholder="หรือ URL รูป"
+                class="flex-1 min-w-0 px-2 py-0.5 rounded-lg bg-[#121215] border border-white/10 text-[10px] text-white focus:outline-none focus:border-[#f48fb1]" />
+            </div>
+          </div>
+          <button type="button" onclick="removeParentRow(${idx})" class="w-7 h-7 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 text-xs flex items-center justify-center cursor-pointer shrink-0">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addParentRow() {
+      if (formParents.length >= 8) {
+        showToast('เพิ่มผู้ปกครองได้สูงสุด 8 คนครับ');
+        return;
+      }
+      formParents.push({ name: '', fullName: '', image: '' });
+      renderParentsFormList();
+    }
+
+    function removeParentRow(idx) {
+      formParents.splice(idx, 1);
+      renderParentsFormList();
+    }
+
+    function handleDynamicParentFile(e, idx) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (formParents[idx]) {
+          formParents[idx].image = reader.result;
+          renderParentsFormList();
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateFamilyPreview() {
+      const data = document.getElementById('mascotFamilyImageData').value;
+      const img = document.getElementById('mascotFamilyImagePreviewImg');
+      if (!img) return;
+      if (data) {
+        img.src = data;
+        img.classList.remove('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+      }
+    }
+
+    function handleFamilyImageFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('mascotFamilyImageData').value = reader.result;
+        document.getElementById('mascotFamilyImageUrl').value = '';
+        updateFamilyPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleFamilyImageUrl(url) {
+      document.getElementById('mascotFamilyImageData').value = url.trim();
+      updateFamilyPreview();
+    }
+
+    function clearFamilyImage() {
+      document.getElementById('mascotFamilyImageData').value = '';
+      document.getElementById('mascotFamilyImageUrl').value = '';
+      document.getElementById('mascotFamilyImageFile').value = '';
+      updateFamilyPreview();
+    }
+
+    function openMascotModal(id = null) {
+      document.getElementById('mascotForm').reset();
+      document.getElementById('mascotIdInput').value = id || '';
+      document.getElementById('mascotImageData').value = '';
+      document.getElementById('mascotImageUrl').value = '';
+      document.getElementById('mascotFamilyImageData').value = '';
+      document.getElementById('mascotFamilyImageUrl').value = '';
+      document.getElementById('mascotBirthday').value = '';
+      setBirthdayDropdowns('');
+      formParents = [];
+      formFavorites = [];
+
+      if (id) {
+        const m = mascots.find(x => x.id === id);
+        if (!m) return;
+        document.getElementById('mascotModalTitle').textContent = 'แก้ไขข้อมูลมาสคอต';
+        document.getElementById('mascotName').value = m.name || '';
+        document.getElementById('mascotEmoji').value = m.emoji || '';
+        document.getElementById('mascotBirthday').value = m.birthday || '';
+        setBirthdayDropdowns(m.birthday || '');
+        if (Array.isArray(m.favorites)) {
+          formFavorites = m.favorites.slice(0, 10);
+        }
+        document.getElementById('mascotParent').value = m.parent || '';
+        if (Array.isArray(m.parents)) {
+          formParents = m.parents.slice(0, 8).map(p => ({ name: p.name || '', fullName: p.fullName || '', image: p.image || '' }));
+        }
+        document.getElementById('mascotFamilyImageData').value = m.familyImage || '';
+        if (m.familyImage && m.familyImage.startsWith('http')) document.getElementById('mascotFamilyImageUrl').value = m.familyImage;
+        document.getElementById('mascotTrait').value = m.trait || '';
+        document.getElementById('mascotBio').value = m.bio || '';
+        document.getElementById('socialX').value = m.socials?.x || '';
+        document.getElementById('socialIG').value = m.socials?.ig || '';
+        document.getElementById('socialTikTok').value = m.socials?.tiktok || '';
+        document.getElementById('socialYT').value = m.socials?.yt || '';
+        document.getElementById('mascotImageData').value = m.image || '';
+        if (m.image && m.image.startsWith('http')) document.getElementById('mascotImageUrl').value = m.image;
+      } else {
+        document.getElementById('mascotModalTitle').textContent = 'เพิ่มมาสคอตใหม่';
+      }
+      renderParentsFormList();
+      renderFavoritesFormList();
+      updateMascotPreviewFallback();
+      updateFamilyPreview();
+      openModal('mascotModal');
+    }
+
+    function updateMascotPreviewFallback() {
+      const data = document.getElementById('mascotImageData').value;
+      const emoji = document.getElementById('mascotEmoji').value || '✨';
+      const img = document.getElementById('mascotImagePreviewImg');
+      const sp = document.getElementById('mascotImagePreviewEmoji');
+      if (data) {
+        img.src = data;
+        img.classList.remove('hidden');
+        sp.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        sp.textContent = emoji;
+        sp.classList.remove('hidden');
+      }
+    }
+
+    function handleMascotImageFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('mascotImageData').value = reader.result;
+        document.getElementById('mascotImageUrl').value = '';
+        updateMascotPreviewFallback();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleMascotImageUrl(url) {
+      document.getElementById('mascotImageData').value = url.trim();
+      updateMascotPreviewFallback();
+    }
+
+    function clearMascotImage() {
+      document.getElementById('mascotImageData').value = '';
+      document.getElementById('mascotImageUrl').value = '';
+      document.getElementById('mascotImageFile').value = '';
+      updateMascotPreviewFallback();
+    }
+
+    function saveMascot(e) {
+      e.preventDefault();
+      const id = document.getElementById('mascotIdInput').value || 'm_' + Date.now();
+      const obj = {
+        id,
+        name: document.getElementById('mascotName').value.trim(),
+        emoji: document.getElementById('mascotEmoji').value.trim() || '✨',
+        birthday: getBirthdayFromDropdowns(),
+        favorites: formFavorites.map(x => (x || '').trim()).filter(Boolean).slice(0, 10),
+        parent: document.getElementById('mascotParent').value.trim(),
+        parents: formParents.filter(p => (p.name && p.name.trim()) || (p.fullName && p.fullName.trim()) || p.image).slice(0, 8),
+        familyImage: document.getElementById('mascotFamilyImageData').value.trim(),
+        trait: document.getElementById('mascotTrait').value.trim(),
+        bio: document.getElementById('mascotBio').value.trim(),
+        image: document.getElementById('mascotImageData').value.trim(),
+        socials: {
+          x: document.getElementById('socialX').value.trim(),
+          ig: document.getElementById('socialIG').value.trim(),
+          tiktok: document.getElementById('socialTikTok').value.trim(),
+          yt: document.getElementById('socialYT').value.trim(),
+        }
+      };
+      const idx = mascots.findIndex(x => x.id === id);
+      if (idx >= 0) mascots[idx] = obj;
+      else mascots.push(obj);
+      saveData();
+      renderMascots();
+      closeModal('mascotModal');
+      showToast('บันทึกข้อมูลมาสคอตเรียบร้อยแล้ว');
+    }
+
+    function renderMascots() {
+      renderUpcomingHighlights();
+      const grid = document.getElementById('mascotGrid');
+      if (!grid) return;
+      const filterId = document.getElementById('mascotPageFilter')?.value || 'all';
+      const filteredList = filterId === 'all' ? mascots : mascots.filter(m => m.id === filterId);
+      const list = [...filteredList].sort((a, b) => {
+        const aBookmarked = bookmarkedMascotIds.includes(a.id) ? 0 : 1;
+        const bBookmarked = bookmarkedMascotIds.includes(b.id) ? 0 : 1;
+        if (aBookmarked !== bBookmarked) return aBookmarked - bBookmarked;
+        return 0;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-gray-400 text-sm bg-[#1a1a1f] rounded-3xl border border-white/10">ไม่พบข้อมูลมาสคอต</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(m => {
+        const count = events.filter(e => getEventMascotIds(e).includes(m.id)).length;
+        const isBookmarked = bookmarkedMascotIds.includes(m.id);
+        const avatarHtml = m.image
+          ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${m.emoji || '✨'}';" />`
+          : (m.emoji || '✨');
+        return `
+          <div onclick="openMascotDetail('${m.id}')" class="relative bg-[#1a1a1f] hover:bg-[#222229] border ${isBookmarked ? 'border-[#f48fb1]/80' : 'border-white/10'} rounded-3xl p-4 flex items-center gap-4 cursor-pointer transition active:scale-[0.98] shadow-sm">
+            <button type="button" onclick="event.stopPropagation(); toggleMascotBookmark('${m.id}')" aria-label="บุ๊คมาร์ก ${m.name}" title="${isBookmarked ? 'นำออกจากบุ๊คมาร์ก' : 'บุ๊คมาร์กหลานคนนี้'}"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-sm border transition cursor-pointer ${isBookmarked ? 'bg-[#f48fb1] text-[#1a1116] border-[#f48fb1] shadow' : 'bg-[#121215]/80 text-gray-300 border-white/10 hover:border-[#f48fb1]/60'}">
+              ${isBookmarked ? '★' : '☆'}
+            </button>
+            <div class="w-16 h-16 rounded-2xl bg-[#24242b] border border-white/10 flex items-center justify-center text-3xl overflow-hidden shrink-0">
+              ${avatarHtml}
+            </div>
+            <div class="min-w-0 flex-1 pr-7 space-y-1">
+              <h3 class="font-display font-bold text-white text-base truncate">${m.name}</h3>
+              <p class="text-xs text-[#f48fb1] truncate">${m.parent || ''}</p>
+              <div class="text-[11px] text-gray-400">📅 ${count} คิวงาน</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMascotBookmark(id) {
+      const target = mascots.find(m => m.id === id);
+      if (!target) return;
+      if (bookmarkedMascotIds.includes(id)) {
+        bookmarkedMascotIds = bookmarkedMascotIds.filter(x => x !== id);
+        showToast(`นำ ${target.name} ออกจากบุ๊คมาร์กแล้ว`);
+      } else {
+        bookmarkedMascotIds.unshift(id);
+        showToast(`บุ๊คมาร์ก ${target.name} ไว้ด้านบนสุดแล้ว ⭐`);
+      }
+      localStorage.setItem(STORAGE_KEY_BOOKMARKS, JSON.stringify(bookmarkedMascotIds));
+      renderMascots();
+    }
+
+    function renderUpcomingHighlights() {
+      const container = document.getElementById('upcomingHighlightsGrid');
+      const section = document.getElementById('upcomingHighlightsSection');
+      if (!container || !section) return;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const endDate = new Date(today);
+      endDate.setDate(today.getDate() + 3);
+
+      const toDateStr = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const todayStr = toDateStr(today);
+      const endStr = toDateStr(endDate);
+
+      const upcoming = [...events]
+        .filter(ev => ev.date >= todayStr && ev.date <= endStr)
+        .sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+
+      if (upcoming.length === 0) {
+        container.innerHTML = `<div class="w-full text-center py-6 text-xs text-gray-400 bg-[#1a1a1f] rounded-2xl border border-dashed border-white/10">ยังไม่มีคิวงานในช่วง 3 วันถัดไป</div>`;
+        return;
+      }
+
+      container.innerHTML = upcoming.map(ev => {
+        const mIds = getEventMascotIds(ev);
+        const eventMascots = mIds.map(id => mascots.find(x => x.id === id)).filter(Boolean);
+        const firstMascot = eventMascots[0];
+
+        const avatarsHtml = eventMascots.slice(0, 3).map((m, idx) => {
+          const inner = m.image
+            ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${m.emoji || '✨'}';" />`
+            : (m.emoji || '✨');
+          return `<div class="w-12 h-12 rounded-2xl bg-[#24242b] border-2 border-[#1a1a1f] flex items-center justify-center text-2xl overflow-hidden shrink-0 ${idx > 0 ? '-ml-3' : ''}">${inner}</div>`;
+        }).join('');
+
+        const moreBadge = eventMascots.length > 3
+          ? `<div class="w-9 h-9 -ml-2 rounded-full bg-[#24242b] border-2 border-[#1a1a1f] flex items-center justify-center text-[10px] font-bold text-[#f48fb1] shrink-0">+${eventMascots.length - 3}</div>`
+          : '';
+
+        const visBadge = ev.visibility === 'closed'
+          ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] shrink-0">🔒 งานปิด</span>'
+          : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] shrink-0">🟢 งานเปิด</span>';
+
+        const namesText = eventMascots.map(m => m.name).join(', ') || 'ไม่ระบุหลาน';
+        const clickAction = `openEventDetail('${ev.id}')`;
+        const dt = formatEventDateTime(ev.date, ev.time);
+
+        return `
+          <div onclick="${clickAction}" class="w-[270px] sm:w-[300px] shrink-0 snap-start bg-[#1a1a1f] hover:bg-[#222229] border border-white/10 rounded-3xl p-4 flex flex-col gap-3 cursor-pointer transition active:scale-[0.98] shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center">
+                ${avatarsHtml}${moreBadge}
+              </div>
+              ${visBadge}
+            </div>
+            <div class="space-y-1 min-w-0">
+              <div class="text-[11px] font-medium text-[#f48fb1] truncate">${namesText}</div>
+              <h3 class="font-display font-bold text-white text-sm sm:text-base line-clamp-1">${ev.title}</h3>
+              <div class="text-xs text-gray-400 line-clamp-1">📅 ${dt.date}${dt.time ? ' • ⏰ ' + dt.time : ''}</div>
+              ${ev.location ? `<div class="text-xs text-gray-400 line-clamp-1">📍 ${ev.location}</div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function scrollUpcoming(direction) {
+      const container = document.getElementById('upcomingHighlightsGrid');
+      if (!container) return;
+      container.scrollBy({ left: direction * 300, behavior: 'smooth' });
+    }
+
+    function openEventDetail(eventId) {
+      const ev = events.find(x => x.id === eventId);
+      if (!ev) return;
+
+      const titleEl = document.getElementById('calendarDayModalTitle');
+      const contentEl = document.getElementById('calendarDayModalContent');
+      if (titleEl) {
+        titleEl.textContent = `📌 ${ev.title}`;
+      }
+      if (contentEl) {
+        const tags = getEventMascotIds(ev).map(id => {
+          const m = mascots.find(x => x.id === id);
+          return m
+            ? `<button type="button" onclick="closeModal('calendarDayModal'); openMascotDetail('${m.id}')" class="px-2.5 py-0.5 rounded-full bg-white/5 hover:bg-white/10 text-xs text-gray-200 cursor-pointer transition">${m.emoji || '✨'} ${m.name}</button>`
+            : '';
+        }).join('');
+        const visBadge = ev.visibility === 'closed'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-xs shrink-0">🔒 งานปิด</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs shrink-0">🟢 งานเปิด</span>';
+        const dt = formatEventDateTime(ev.date, ev.time);
+        const dateLabel = ev.date
+          ? new Date(ev.date + 'T00:00:00').toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+          : '';
+        const detailsHtml = ev.details
+          ? `<div class="bg-[#1a1a1f] border border-white/5 rounded-xl p-3 text-xs sm:text-sm text-gray-200 whitespace-pre-line">${ev.details}</div>`
+          : '';
+        const hashtagsHtml = ev.hashtags
+          ? `<div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs text-[#f48fb1] break-all">${ev.hashtags}</span>
+              <button type="button" onclick="copyText('${ev.hashtags.replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[11px] text-gray-200 border border-white/10 cursor-pointer">📋 คัดลอก</button>
+            </div>`
+          : '';
+        const adminBtns = isAdminMode
+          ? `<div class="flex items-center gap-1.5 pt-2 border-t border-white/5">
+              <button type="button" onclick="editEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-gray-200 border border-white/10 cursor-pointer">✏️ แก้ไข</button>
+              <button type="button" onclick="deleteEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+            </div>`
+          : '';
+
+        contentEl.innerHTML = `
+          <div class="bg-[#121215] border border-white/10 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm text-gray-300">📅 ${dateLabel || dt.date}</div>
+              ${visBadge}
+            </div>
+            <div class="text-xs sm:text-sm text-gray-400 space-y-1">
+              ${dt.time ? `<div>⏰ เวลา: <span class="text-gray-200">${dt.time}</span></div>` : ''}
+              ${ev.location ? `<div>📍 สถานที่: <span class="text-gray-200">${ev.location}</span></div>` : ''}
+            </div>
+            ${detailsHtml}
+            ${hashtagsHtml}
+            ${tags ? `<div class="space-y-1.5 pt-1"><div class="text-[11px] text-gray-400">หลานที่ร่วมงาน (กดเพื่อดูประวัติ)</div><div class="flex flex-wrap gap-1.5">${tags}</div></div>` : ''}
+            ${adminBtns}
+          </div>
+        `;
+      }
+
+      openModal('calendarDayModal');
+    }
+
+    // ==================== รายละเอียดมาสคอต ====================
+    function openMascotDetail(id) {
+      const m = mascots.find(x => x.id === id);
+      if (!m) return;
+      currentDetailMascotId = id;
+
+      const avatarEl = document.getElementById('detailAvatar');
+      if (avatarEl) {
+        avatarEl.innerHTML = m.image
+          ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${m.emoji || '✨'}';" />`
+          : (m.emoji || '✨');
+      }
+      const nameEl = document.getElementById('detailName');
+      if (nameEl) nameEl.textContent = m.name || '';
+      const parentEl = document.getElementById('detailParent');
+      if (parentEl) parentEl.textContent = m.parent ? `ผู้ปกครอง: ${m.parent}` : '';
+
+      // แสดงวันเกิดและของโปรด
+      const bfBox = document.getElementById('detailBirthdayFavBox');
+      const bRow = document.getElementById('detailBirthdayRow');
+      const bText = document.getElementById('detailBirthday');
+      const fRow = document.getElementById('detailFavoritesRow');
+      const fList = document.getElementById('detailFavorites');
+      const hasBirthday = Boolean(m.birthday && m.birthday.trim());
+      const favItems = Array.isArray(m.favorites) ? m.favorites.filter(x => x && x.trim()) : [];
+      if (bfBox && bRow && bText && fRow && fList) {
+        if (hasBirthday) {
+          bText.textContent = m.birthday.trim();
+          bRow.classList.remove('hidden');
+        } else {
+          bRow.classList.add('hidden');
+        }
+        if (favItems.length > 0) {
+          fList.innerHTML = favItems.map(item => `<span class="px-2.5 py-1 rounded-full bg-[#24242b] text-xs text-white border border-white/10">${item}</span>`).join('');
+          fRow.classList.remove('hidden');
+        } else {
+          fList.innerHTML = '';
+          fRow.classList.add('hidden');
+        }
+        bfBox.classList.toggle('hidden', !hasBirthday && favItems.length === 0);
+      }
+
+      // แสดงรายชื่อผู้ปกครองแบบแนวตั้ง (รูปวงกลมด้านซ้าย + ชื่อด้านขวา)
+      const verticalParentsEl = document.getElementById('detailParentsVerticalList');
+      const parentsSectionEl = document.getElementById('detailParentsSection');
+      if (verticalParentsEl && parentsSectionEl) {
+        const displayParents = [];
+        if (Array.isArray(m.parents) && m.parents.some(p => p.name || p.image)) {
+          m.parents.filter(p => p.name || p.image).forEach(p => displayParents.push(p));
+        } else if (m.parent || m.parentImage) {
+          displayParents.push({ name: m.parent || 'ผู้ปกครอง', image: m.parentImage || '' });
+        }
+
+        if (displayParents.length > 0) {
+          verticalParentsEl.innerHTML = displayParents.map(p => `
+            <div class="flex items-center gap-4">
+              <div class="w-20 h-20 rounded-full bg-[#cbd5e1] overflow-hidden flex items-center justify-center shrink-0 text-2xl border border-white/10">
+                ${p.image ? `<img src="${p.image}" alt="${(p.name || '').replace(/"/g, '&quot;')}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='👤';" />` : '👤'}
+              </div>
+              <div class="min-w-0">
+                <div class="text-base sm:text-lg text-white font-semibold truncate">${p.name || 'ผู้ปกครอง'}</div>
+                ${p.fullName ? `<div class="text-xs sm:text-sm text-gray-300 truncate">${p.fullName}</div>` : ''}
+              </div>
+            </div>
+          `).join('');
+          parentsSectionEl.classList.remove('hidden');
+        } else {
+          verticalParentsEl.innerHTML = '<div class="text-xs text-gray-500">ยังไม่ได้ระบุข้อมูลผู้ปกครอง</div>';
+          parentsSectionEl.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('detailBio').textContent = m.bio || 'ยังไม่มีประวัติย่อ';
+
+      const traitBox = document.getElementById('detailTraitBox');
+      if (m.trait && m.trait.trim() !== '') {
+        document.getElementById('detailTrait').textContent = m.trait;
+      } else {
+        document.getElementById('detailTrait').textContent = 'ยังไม่ได้ระบุ';
+      }
+      traitBox.classList.remove('hidden');
+
+      const socialBox = document.getElementById('detailSocialBox');
+      const socialLinks = document.getElementById('detailSocialLinks');
+      const items = [
+        { key: 'x', label: '𝕏 X', url: m.socials?.x },
+        { key: 'ig', label: '📸 Instagram', url: m.socials?.ig },
+        { key: 'tiktok', label: '🎵 TikTok', url: m.socials?.tiktok },
+        { key: 'yt', label: '▶️ YouTube', url: m.socials?.yt },
+      ].filter(x => x.url);
+
+      if (items.length > 0) {
+        socialLinks.innerHTML = items.map(s => `<a href="${s.url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-white border border-white/10">${s.label}</a>`).join('');
+      } else {
+        socialLinks.innerHTML = '<span class="text-xs text-gray-500">ยังไม่มีลิงก์ช่องทางติดตาม</span>';
+      }
+      socialBox.classList.remove('hidden');
+
+      const familyBox = document.getElementById('detailFamilyBox');
+      const familyGrid = document.getElementById('detailFamilyGrid');
+      if (familyBox && familyGrid) {
+        const familyImages = Array.isArray(m.familyImages) && m.familyImages.length > 0
+          ? m.familyImages.filter(Boolean)
+          : (m.familyImage ? [m.familyImage] : []);
+        if (familyImages.length > 0) {
+          familyGrid.innerHTML = familyImages.map(src => `
+            <div class="aspect-square rounded-3xl overflow-hidden bg-[#cbd5e1] border border-white/10">
+              <img src="${src}" alt="รูปครอบครัว" class="w-full h-full object-cover" />
+            </div>
+          `).join('');
+          familyBox.classList.remove('hidden');
+        } else {
+          familyGrid.innerHTML = '';
+          familyBox.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('detailAdminActions').classList.toggle('hidden', !isAdminMode);
+      const detailAddEventBtn = document.getElementById('detailAddEventBtn');
+      if (detailAddEventBtn) detailAddEventBtn.classList.toggle('hidden', !isAdminMode);
+      const count = events.filter(e => getEventMascotIds(e).includes(id)).length;
+      document.getElementById('detailEventCount').textContent = count;
+
+      switchDetailTab('profile');
+      openModal('mascotDetailModal');
+    }
+
+    function editCurrentDetailMascot() {
+      closeModal('mascotDetailModal');
+      openMascotModal(currentDetailMascotId);
+    }
+
+    function deleteCurrentDetailMascot() {
+      const target = mascots.find(x => x.id === currentDetailMascotId);
+      if (!target) return;
+      document.getElementById('deleteMascotTargetName').textContent = `${target.emoji || '✨'} ${target.name}`;
+      document.getElementById('deleteMascotPasswordInput').value = '';
+      document.getElementById('deleteMascotPasswordError').classList.add('hidden');
+      openModal('deleteMascotConfirmModal');
+      setTimeout(() => {
+        document.getElementById('deleteMascotPasswordInput')?.focus();
+      }, 100);
+    }
+
+    function confirmDeleteMascotWithPassword(e) {
+      e.preventDefault();
+      const input = document.getElementById('deleteMascotPasswordInput');
+      const errorEl = document.getElementById('deleteMascotPasswordError');
+      if (!input) return;
+
+      if (input.value !== DELETE_MASCOT_PASSWORD) {
+        if (errorEl) errorEl.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+        return;
+      }
+
+      if (errorEl) errorEl.classList.add('hidden');
+      mascots = mascots.filter(x => x.id !== currentDetailMascotId);
+      saveData();
+      renderMascots();
+      closeModal('deleteMascotConfirmModal');
+      closeModal('mascotDetailModal');
+      showToast('ลบข้อมูลมาสคอตเรียบร้อยแล้ว');
+    }
+
+    function switchDetailTab(tab) {
+      const profilePane = document.getElementById('detailProfilePane');
+      const schedulePane = document.getElementById('detailSchedulePane');
+      if (profilePane) profilePane.classList.toggle('hidden', tab !== 'profile');
+      if (schedulePane) schedulePane.classList.toggle('hidden', tab !== 'schedule');
+      const tabProfile = document.getElementById('detailTabProfile');
+      const tabSchedule = document.getElementById('detailTabSchedule');
+      if (tabProfile) {
+        tabProfile.className = tab === 'profile'
+          ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer'
+          : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#24242b] text-gray-300 cursor-pointer';
+      }
+      if (tabSchedule) {
+        tabSchedule.className = tab === 'schedule'
+          ? 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer'
+          : 'px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#24242b] text-gray-300 cursor-pointer';
+      }
+      if (tab === 'schedule') switchDetailScheduleView(currentDetailScheduleView);
+    }
+
+    function switchDetailScheduleView(view) {
+      currentDetailScheduleView = view;
+      ['list', 'month', 'week', 'day'].forEach(v => {
+        const btn = document.getElementById('dView' + v.charAt(0).toUpperCase() + v.slice(1));
+        if (btn) {
+          btn.className = v === view
+            ? 'px-3 py-1 rounded-full text-xs font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer'
+            : 'px-3 py-1 rounded-full text-xs font-medium bg-[#24242b] text-gray-300 cursor-pointer';
+        }
+      });
+      document.getElementById('detailDateNav').classList.toggle('hidden', view === 'list');
+      document.getElementById('detailDateLabel').classList.toggle('hidden', view === 'list');
+      renderDetailSchedule();
+    }
+
+    function shiftDetailDate(delta) {
+      if (currentDetailScheduleView === 'month') currentDetailDate.setMonth(currentDetailDate.getMonth() + delta);
+      else if (currentDetailScheduleView === 'week') currentDetailDate.setDate(currentDetailDate.getDate() + delta * 7);
+      else currentDetailDate.setDate(currentDetailDate.getDate() + delta);
+      renderDetailSchedule();
+    }
+
+    function resetDetailDateToday() {
+      currentDetailDate = new Date();
+      renderDetailSchedule();
+    }
+
+    function renderEventMiniCard(ev) {
+      const badge = ev.visibility === 'closed'
+        ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px]">🔒 งานปิด</span>'
+        : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px]">🟢 งานเปิด</span>';
+      const dt = formatEventDateTime(ev.date, ev.time);
+      const detailsHtml = ev.details ? `<div class="text-xs text-gray-300 whitespace-pre-line pt-0.5">${ev.details}</div>` : '';
+      const hashtagsHtml = ev.hashtags
+        ? `<div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-[11px] text-[#f48fb1] break-all">${ev.hashtags}</span>
+            <button type="button" onclick="event.stopPropagation(); copyText('${ev.hashtags.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[10px] text-gray-200 border border-white/10 cursor-pointer transition active:scale-95">📋 คัดลอก</button>
+          </div>`
+        : '';
+      const adminActions = isAdminMode
+        ? `<div class="flex items-center gap-1.5 pt-1 border-t border-white/5">
+            <button type="button" onclick="event.stopPropagation(); editEvent('${ev.id}')" class="px-2.5 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[10px] text-gray-200 border border-white/10 cursor-pointer">✏️ แก้ไข</button>
+            <button type="button" onclick="event.stopPropagation(); deleteEvent('${ev.id}')" class="px-2.5 py-0.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-[10px] text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+          </div>`
+        : '';
+      return `
+        <div class="bg-[#121215] border border-white/10 rounded-2xl p-3 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-medium text-sm text-white">${ev.title}</div>
+            ${badge}
+          </div>
+          <div class="text-xs text-gray-400">📅 ${dt.date} ${dt.time ? '• ⏰ ' + dt.time : ''} ${ev.location ? '• 📍 ' + ev.location : ''}</div>
+          ${detailsHtml}
+          ${hashtagsHtml}
+          ${adminActions}
+        </div>
+      `;
+    }
+    // ==================== ฟอร์มเพิ่ม/แก้ไขคิวงาน ====================
+    function openEventModal(preselectMascotId = null, editEventId = null) {
+      const existing = editEventId ? events.find(ev => ev.id === editEventId) : null;
+      document.getElementById('eventModalTitle').textContent = existing ? '✏️ แก้ไขคิวงาน' : 'เพิ่มคิวงานใหม่';
+      document.getElementById('eventIdInput').value = existing ? existing.id : '';
+      document.getElementById('eventTitle').value = existing ? (existing.title || '') : '';
+      document.getElementById('eventDate').value = existing ? (existing.date || '') : new Date().toISOString().split('T')[0];
+
+      let startVal = '';
+      let endVal = '';
+      if (existing && existing.time) {
+        const parts = existing.time.split('-').map(s => s.trim());
+        startVal = parts[0] || '';
+        endVal = parts[1] || '';
+      }
+      document.getElementById('eventTimeStart').value = startVal;
+      document.getElementById('eventTimeEnd').value = endVal;
+      document.getElementById('eventLocation').value = existing ? (existing.location || '') : '';
+      document.getElementById('eventDetails').value = existing ? (existing.details || '') : '';
+      document.getElementById('eventHashtags').value = existing ? (existing.hashtags || '') : '';
+
+      const vis = existing ? (existing.visibility || 'open') : 'open';
+      const visRadio = document.querySelector(`input[name="eventVisibility"][value="${vis}"]`);
+      if (visRadio) visRadio.checked = true;
+
+      const selectedIds = existing
+        ? getEventMascotIds(existing)
+        : (preselectMascotId ? [preselectMascotId] : []);
+
+      const box = document.getElementById('eventMascotCheckboxList');
+      box.innerHTML = mascots.map(m => `
+        <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-white/5 cursor-pointer text-xs text-gray-200">
+          <input type="checkbox" value="${m.id}" ${selectedIds.includes(m.id) ? 'checked' : ''} onchange="updateSelectedMascotCount()" class="accent-[#f48fb1]" />
+          <span class="truncate">${m.emoji || '✨'} ${m.name}</span>
+        </label>
+      `).join('');
+      updateSelectedMascotCount();
+      openModal('eventFormModal');
+    }
+
+    function editEvent(eventId) {
+      closeModal('calendarDayModal');
+      openEventModal(null, eventId);
+    }
+
+    function deleteEvent(eventId) {
+      events = events.filter(ev => ev.id !== eventId);
+      saveData();
+      renderMascots();
+      renderSchedule();
+      if (currentDetailMascotId) {
+        const count = events.filter(ev => getEventMascotIds(ev).includes(currentDetailMascotId)).length;
+        const countEl = document.getElementById('detailEventCount');
+        if (countEl) countEl.textContent = count;
+        const detailModal = document.getElementById('mascotDetailModal');
+        if (detailModal && !detailModal.classList.contains('hidden')) {
+          renderDetailSchedule();
+        }
+      }
+      const calModal = document.getElementById('calendarDayModal');
+      if (calModal && !calModal.classList.contains('hidden') && selectedCalendarDate) {
+        selectCalendarDate(selectedCalendarDate);
+      }
+      showToast('ลบคิวงานเรียบร้อยแล้ว');
+    }
+
+    function updateSelectedMascotCount() {
+      const checked = document.querySelectorAll('#eventMascotCheckboxList input[type="checkbox"]:checked').length;
+      document.getElementById('selectedMascotCount').textContent = `เลือกแล้ว ${checked} คน`;
+    }
+
+    function saveEvent(e) {
+      e.preventDefault();
+      const mascotIds = Array.from(document.querySelectorAll('#eventMascotCheckboxList input[type="checkbox"]:checked')).map(c => c.value);
+      if (mascotIds.length === 0) {
+        showToast('กรุณาเลือกหลานๆ อย่างน้อย 1 คน');
+        return;
+      }
+      const eventId = document.getElementById('eventIdInput').value;
+      const visibility = document.querySelector('input[name="eventVisibility"]:checked')?.value || 'open';
+      const timeStart = document.getElementById('eventTimeStart').value;
+      const timeEnd = document.getElementById('eventTimeEnd').value;
+      const time = timeStart && timeEnd ? `${timeStart} - ${timeEnd}` : (timeStart || timeEnd || '');
+      const eventData = {
+        id: eventId || ('ev_' + Date.now()),
+        title: document.getElementById('eventTitle').value.trim(),
+        date: document.getElementById('eventDate').value,
+        time,
+        location: document.getElementById('eventLocation').value.trim(),
+        details: document.getElementById('eventDetails').value.trim(),
+        hashtags: document.getElementById('eventHashtags').value.trim(),
+        mascotIds,
+        visibility
+      };
+      const idx = events.findIndex(ev => ev.id === eventData.id);
+      if (idx >= 0) {
+        events[idx] = eventData;
+      } else {
+        events.push(eventData);
+      }
+      saveData();
+      renderMascots();
+      renderSchedule();
+      if (currentDetailMascotId) {
+        const count = events.filter(ev => getEventMascotIds(ev).includes(currentDetailMascotId)).length;
+        const countEl = document.getElementById('detailEventCount');
+        if (countEl) countEl.textContent = count;
+        const detailModal = document.getElementById('mascotDetailModal');
+        if (detailModal && !detailModal.classList.contains('hidden')) {
+          renderDetailSchedule();
+        }
+      }
+      closeModal('eventFormModal');
+      showToast(idx >= 0 ? 'อัปเดตคิวงานเรียบร้อยแล้ว' : 'บันทึกคิวงานเรียบร้อยแล้ว');
+    }
+
+    function copyText(text) {
+      if (!text || !text.trim()) {
+        showToast('ไม่มีข้อความให้คัดลอก');
+        return;
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกแฮชแท็กเรียบร้อยแล้ว 📋');
+      } catch {
+        showToast('ไม่สามารถคัดลอกได้');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function renderDetailSchedule() {
+      const container = document.getElementById('detailScheduleContainer');
+      const label = document.getElementById('detailDateLabel');
+      const myEvents = events.filter(e => getEventMascotIds(e).includes(currentDetailMascotId)).sort((a, b) => a.date.localeCompare(b.date));
+
+      if (currentDetailScheduleView === 'list') {
+        container.innerHTML = myEvents.length ? myEvents.map(renderEventMiniCard).join('') : '<div class="text-center py-8 text-xs text-gray-400">ยังไม่มีคิวงาน</div>';
+        return;
+      }
+
+      if (currentDetailScheduleView === 'month') {
+        const y = currentDetailDate.getFullYear(), m = currentDetailDate.getMonth();
+        label.textContent = currentDetailDate.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        let html = '<div class="grid grid-cols-7 gap-1 text-center text-[10px] text-gray-400 mb-1"><div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div></div><div class="grid grid-cols-7 gap-1">';
+        for (let i = 0; i < firstDay; i++) html += '<div></div>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const has = myEvents.some(e => e.date === ds);
+          html += `<button onclick="currentDetailDate=new Date(${y},${m},${d});switchDetailScheduleView('day')" class="p-2 rounded-xl text-xs ${has ? 'bg-[#f48fb1]/25 border border-[#f48fb1] text-white font-bold' : 'bg-[#121215] border border-white/5 text-gray-400'} cursor-pointer">${d}</button>`;
+        }
+        html += '</div>';
+        container.innerHTML = html;
+        return;
+      }
+
+      if (currentDetailScheduleView === 'week') {
+        const start = new Date(currentDetailDate);
+        start.setDate(start.getDate() - start.getDay());
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        label.textContent = `${start.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })} - ${end.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+        let html = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(start); d.setDate(start.getDate() + i);
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const dayEv = myEvents.filter(e => e.date === ds);
+          html += `<div class="bg-[#121215] rounded-xl p-2.5 border border-white/5"><div class="text-xs font-medium text-[#f48fb1] mb-1">${d.toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short' })}</div>${dayEv.length ? dayEv.map(e => `<div class="text-xs text-white">• ${e.title}</div>`).join('') : '<div class="text-[11px] text-gray-500">ไม่มีคิวงาน</div>'}</div>`;
+        }
+        container.innerHTML = html;
+        return;
+      }
+
+      if (currentDetailScheduleView === 'day') {
+        const ds = `${currentDetailDate.getFullYear()}-${String(currentDetailDate.getMonth() + 1).padStart(2, '0')}-${String(currentDetailDate.getDate()).padStart(2, '0')}`;
+        label.textContent = currentDetailDate.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        const dayEv = myEvents.filter(e => e.date === ds);
+        container.innerHTML = dayEv.length ? dayEv.map(renderEventMiniCard).join('') : '<div class="text-center py-8 text-xs text-gray-400">ไม่มีคิวงานในวันนี้</div>';
+      }
+    }
+
+    // ==================== ตารางงานรวม ====================
+    function switchScheduleView(view) {
+      currentScheduleView = view;
+      document.getElementById('scheduleListView').classList.toggle('hidden', view !== 'list');
+      document.getElementById('scheduleDayView').classList.toggle('hidden', view !== 'day');
+      document.getElementById('scheduleWeekView').classList.toggle('hidden', view !== 'week');
+      document.getElementById('scheduleCalendarView').classList.toggle('hidden', view !== 'calendar');
+      document.getElementById('schedulePeriodNav').classList.toggle('hidden', view !== 'day' && view !== 'week');
+
+      const btnMap = {
+        list: document.getElementById('viewBtnList'),
+        day: document.getElementById('viewBtnDay'),
+        week: document.getElementById('viewBtnWeek'),
+        calendar: document.getElementById('viewBtnCal'),
+      };
+      Object.entries(btnMap).forEach(([key, btn]) => {
+        if (!btn) return;
+        btn.className = key === view
+          ? 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#f48fb1] text-[#1a1116] cursor-pointer'
+          : 'px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#1a1a1f] text-gray-300 border border-white/10 cursor-pointer';
+      });
+      renderSchedule();
+    }
+
+    function shiftSchedulePeriod(delta) {
+      if (currentScheduleView === 'week') {
+        currentScheduleDate.setDate(currentScheduleDate.getDate() + delta * 7);
+      } else {
+        currentScheduleDate.setDate(currentScheduleDate.getDate() + delta);
+      }
+      renderSchedule();
+    }
+
+    function resetSchedulePeriodToday() {
+      currentScheduleDate = new Date();
+      renderSchedule();
+    }
+
+    function changeCalendarMonth(delta) {
+      currentCalendarDate.setMonth(currentCalendarDate.getMonth() + delta);
+      renderSchedule();
+    }
+
+    function renderSchedule() {
+      const listEl = document.getElementById('scheduleListView');
+      const dayEl = document.getElementById('scheduleDayView');
+      const weekEl = document.getElementById('scheduleWeekView');
+      const periodLabelEl = document.getElementById('schedulePeriodLabel');
+      const calGridEl = document.getElementById('calendarGrid');
+      const calTitleEl = document.getElementById('calendarMonthTitle');
+      if (!listEl || !calGridEl || !calTitleEl) return;
+
+      const q = (document.getElementById('scheduleSearch')?.value || '').toLowerCase();
+      const filtered = events.filter(ev => {
+        const matchQ = !q || ev.title.toLowerCase().includes(q) || (ev.location || '').toLowerCase().includes(q);
+        const evMascotIds = getEventMascotIds(ev);
+        const matchM = selectedScheduleMascotIds.length === 0 || selectedScheduleMascotIds.some(id => evMascotIds.includes(id));
+        return matchQ && matchM;
+      }).sort((a, b) => a.date.localeCompare(b.date));
+
+      const renderEventCardsHtml = (arr) => arr.map(ev => {
+        const tags = getEventMascotIds(ev).map(id => {
+          const m = mascots.find(x => x.id === id);
+          return m ? `<span class="px-2.5 py-0.5 rounded-full bg-white/5 text-xs text-gray-200">${m.emoji || '✨'} ${m.name}</span>` : '';
+        }).join('');
+        const visBadge = ev.visibility === 'closed'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-xs">🔒 งานปิด</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs">🟢 งานเปิด</span>';
+        const dt = formatEventDateTime(ev.date, ev.time);
+        const detailsHtml = ev.details ? `<div class="text-xs sm:text-sm text-gray-300 whitespace-pre-line pt-1">${ev.details}</div>` : '';
+        const hashtagsHtml = ev.hashtags
+          ? `<div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs text-[#f48fb1] break-all">${ev.hashtags}</span>
+              <button type="button" onclick="copyText('${ev.hashtags.replace(/'/g, "\\'")}')" class="px-2.5 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[11px] text-gray-200 border border-white/10 cursor-pointer transition active:scale-95">📋 คัดลอก</button>
+            </div>`
+          : '';
+        const adminBtns = isAdminMode
+          ? `<div class="flex items-center gap-1.5">
+              <button type="button" onclick="editEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-gray-200 border border-white/10 cursor-pointer">✏️ แก้ไข</button>
+              <button type="button" onclick="deleteEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+            </div>`
+          : '';
+        return `
+          <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl p-4 space-y-2 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="font-display font-bold text-white text-base">${ev.title}</h4>
+              <div class="flex flex-wrap items-center gap-2">
+                ${visBadge}
+                ${adminBtns}
+              </div>
+            </div>
+            <div class="text-xs text-gray-400">📅 ${dt.date} ${dt.time ? '• ⏰ ' + dt.time : ''} ${ev.location ? '• 📍 ' + ev.location : ''}</div>
+            ${detailsHtml}
+            ${hashtagsHtml}
+            <div class="flex flex-wrap gap-1.5 pt-1">${tags}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-gray-400 text-sm bg-[#1a1a1f] rounded-3xl border border-white/10">ไม่พบคิวงานที่ค้นหา</div>`;
+      } else {
+        listEl.innerHTML = renderEventCardsHtml(filtered);
+      }
+
+      // มุมมองรายวัน
+      const curDateStr = `${currentScheduleDate.getFullYear()}-${String(currentScheduleDate.getMonth() + 1).padStart(2, '0')}-${String(currentScheduleDate.getDate()).padStart(2, '0')}`;
+      if (currentScheduleView === 'day' && periodLabelEl) {
+        periodLabelEl.textContent = currentScheduleDate.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      }
+      if (dayEl) {
+        const dayEvents = filtered.filter(e => e.date === curDateStr);
+        dayEl.innerHTML = dayEvents.length
+          ? renderEventCardsHtml(dayEvents)
+          : `<div class="text-center py-10 text-gray-400 text-sm bg-[#1a1a1f] rounded-3xl border border-white/10">ไม่มีคิวงานในวันนี้</div>`;
+      }
+
+      // มุมมองรายสัปดาห์
+      const weekStart = new Date(currentScheduleDate);
+      weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+      const weekEnd = new Date(weekStart);
+      weekEnd.setDate(weekStart.getDate() + 6);
+      if (currentScheduleView === 'week' && periodLabelEl) {
+        periodLabelEl.textContent = `${weekStart.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' })} - ${weekEnd.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+      }
+      if (weekEl) {
+        let weekHtml = '';
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + i);
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const dayEv = filtered.filter(e => e.date === ds);
+          const dayTitle = d.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'short' });
+          weekHtml += `
+            <div class="bg-[#1a1a1f] border border-white/10 rounded-3xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
+                <div class="font-display font-semibold text-sm text-[#f48fb1]">📅 ${dayTitle}</div>
+                <span class="text-xs text-gray-400">${dayEv.length} งาน</span>
+              </div>
+              ${dayEv.length ? `<div class="space-y-2">${renderEventCardsHtml(dayEv)}</div>` : '<div class="text-xs text-gray-500 py-1">ไม่มีคิวงาน</div>'}
+            </div>
+          `;
+        }
+        weekEl.innerHTML = weekHtml;
+      }
+
+      // ปฏิทินรวม (รายเดือน)
+      const year = currentCalendarDate.getFullYear();
+      const month = currentCalendarDate.getMonth();
+      calTitleEl.textContent = currentCalendarDate.toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      let calHtml = '';
+      for (let i = 0; i < firstDay; i++) {
+        calHtml += '<div class="min-h-[82px] rounded-2xl bg-[#121215]/40 border border-white/5"></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayEv = filtered.filter(e => e.date === ds);
+        const dayMascotEmojis = [];
+        dayEv.forEach(ev => {
+          getEventMascotIds(ev).forEach(mid => {
+            const m = mascots.find(x => x.id === mid);
+            const emoji = m?.emoji || '✨';
+            if (m && !dayMascotEmojis.includes(emoji)) {
+              dayMascotEmojis.push(emoji);
+            }
+          });
+        });
+
+        const isSelected = selectedCalendarDate === ds;
+        const borderClass = isSelected
+          ? 'border-[#f48fb1] bg-[#24242b]'
+          : (dayEv.length > 0 ? 'border-[#f48fb1]/50 bg-[#121215] hover:bg-[#1e1e26]' : 'border-white/10 bg-[#121215] hover:bg-[#1a1a20]');
+
+        const chipsHtml = dayMascotEmojis.length > 0
+          ? `<div class="flex flex-wrap gap-1 w-full">
+              ${dayMascotEmojis.slice(0, 6).map(emoji => `
+                <span class="px-1.5 py-0.5 rounded-lg bg-[#f48fb1]/15 border border-[#f48fb1]/30 text-sm leading-none">${emoji}</span>
+              `).join('')}
+              ${dayMascotEmojis.length > 6 ? `<span class="text-[10px] text-gray-400 self-center">+${dayMascotEmojis.length - 6}</span>` : ''}
+            </div>`
+          : '';
+
+        calHtml += `
+          <button type="button" onclick="selectCalendarDate('${ds}')" class="min-h-[82px] p-2 rounded-2xl border ${borderClass} text-left flex flex-col gap-1.5 transition cursor-pointer">
+            <span class="text-xs font-semibold ${dayEv.length > 0 ? 'text-white' : 'text-gray-400'}">${d}</span>
+            ${chipsHtml}
+          </button>
+        `;
+      }
+      calGridEl.innerHTML = calHtml;
+    }
+
+    function selectCalendarDate(dateStr) {
+      selectedCalendarDate = dateStr;
+      renderSchedule();
+
+      const q = (document.getElementById('scheduleSearch')?.value || '').toLowerCase();
+      const dayEvents = events.filter(ev => {
+        if (ev.date !== dateStr) return false;
+        const matchQ = !q || ev.title.toLowerCase().includes(q) || (ev.location || '').toLowerCase().includes(q);
+        const evMascotIds = getEventMascotIds(ev);
+        const matchM = selectedScheduleMascotIds.length === 0 || selectedScheduleMascotIds.some(id => evMascotIds.includes(id));
+        return matchQ && matchM;
+      });
+
+      const titleEl = document.getElementById('calendarDayModalTitle');
+      const contentEl = document.getElementById('calendarDayModalContent');
+      if (titleEl) {
+        const formatted = new Date(dateStr + 'T00:00:00').toLocaleDateString('th-TH', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+        });
+        titleEl.textContent = `📅 ${formatted}`;
+      }
+
+      if (contentEl) {
+        if (dayEvents.length === 0) {
+          contentEl.innerHTML = '<div class="text-center py-6 text-sm text-gray-400">ไม่มีคิวงานในวันที่เลือก</div>';
+        } else {
+          contentEl.innerHTML = dayEvents.map(ev => {
+            const tags = getEventMascotIds(ev).map(id => {
+              const m = mascots.find(x => x.id === id);
+              return m ? `<span class="px-2.5 py-0.5 rounded-full bg-white/5 text-xs text-gray-200">${m.emoji || '✨'} ${m.name}</span>` : '';
+            }).join('');
+            const visBadge = ev.visibility === 'closed'
+              ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-xs">🔒 งานปิด</span>'
+              : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-xs">🟢 งานเปิด</span>';
+            const dt = formatEventDateTime(ev.date, ev.time);
+            const detailsHtml = ev.details ? `<div class="text-xs text-gray-300 whitespace-pre-line">${ev.details}</div>` : '';
+            const hashtagsHtml = ev.hashtags
+              ? `<div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="text-xs text-[#f48fb1] break-all">${ev.hashtags}</span>
+                  <button type="button" onclick="copyText('${ev.hashtags.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full bg-[#24242b] hover:bg-white/10 text-[10px] text-gray-200 border border-white/10 cursor-pointer">📋 คัดลอก</button>
+                </div>`
+              : '';
+            const adminBtns = isAdminMode
+              ? `<div class="flex items-center gap-1.5 pt-2 border-t border-white/5">
+                  <button type="button" onclick="editEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-[#24242b] hover:bg-white/10 text-xs text-gray-200 border border-white/10 cursor-pointer">✏️ แก้ไข</button>
+                  <button type="button" onclick="deleteEvent('${ev.id}')" class="px-3 py-1 rounded-full bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-300 border border-rose-500/30 cursor-pointer">🗑️ ลบ</button>
+                </div>`
+              : '';
+            return `
+              <div class="bg-[#121215] border border-white/10 rounded-2xl p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-display font-bold text-white text-sm sm:text-base">${ev.title}</h4>
+                  ${visBadge}
+                </div>
+                <div class="text-xs text-gray-400">
+                  ${dt.time ? '⏰ ' + dt.time : ''} ${ev.location ? (dt.time ? '• ' : '') + '📍 ' + ev.location : ''}
+                </div>
+                ${detailsHtml}
+                ${hashtagsHtml}
+                <div class="flex flex-wrap gap-1.5 pt-1">${tags}</div>
+                ${adminBtns}
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      openModal('calendarDayModal');
+    }
+
+    // ==================== ระบบธีม 3 แบบ ====================
+    function openThemeModal() {
+      document.getElementById('customBgColor').value = customTheme.bg;
+      document.getElementById('customSurfaceColor').value = customTheme.surface;
+      document.getElementById('customTextColor').value = customTheme.text;
+      document.getElementById('customAccentColor').value = customTheme.accent;
+      updateThemeModalUI();
+      openModal('themeModal');
+    }
+
+    function setAppTheme(theme) {
+      currentTheme = theme;
+      localStorage.setItem(STORAGE_KEY_THEME, theme);
+      applyTheme(theme);
+      updateThemeModalUI();
+      const labelMap = { dark: 'โทนดาร์ก', light: 'โทนไลท์', custom: 'คัสตอม' };
+      showToast(`เปลี่ยนธีมเป็น ${labelMap[theme]}`);
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const body = document.body;
+      body.classList.remove('theme-light', 'theme-custom');
+
+      if (theme === 'dark') {
+        root.style.setProperty('--bg-base', '#2a1408');
+        root.style.setProperty('--surface', '#3b1d0c');
+        root.style.setProperty('--surface-light', '#522810');
+        root.style.setProperty('--admin-bar', '#361a0a');
+        root.style.setProperty('--admin-border', '#f97316');
+        root.style.setProperty('--text-main', '#fff7ed');
+        root.style.setProperty('--text-muted', '#fdba74');
+        root.style.setProperty('--border-color', 'rgba(251, 146, 60, 0.45)');
+        root.style.setProperty('--accent', '#f97316');
+        root.style.setProperty('--accent-hover', '#ea580c');
+        root.style.setProperty('--accent-text', '#fff7ed');
+      } else if (theme === 'light') {
+        body.classList.add('theme-light');
+        root.style.setProperty('--bg-base', '#fff7ed');
+        root.style.setProperty('--surface', '#ffedd5');
+        root.style.setProperty('--surface-light', '#fed7aa');
+        root.style.setProperty('--admin-bar', '#ffedd5');
+        root.style.setProperty('--admin-border', '#fb923c');
+        root.style.setProperty('--text-main', '#431407');
+        root.style.setProperty('--text-muted', '#9a3412');
+        root.style.setProperty('--border-color', '#f97316');
+        root.style.setProperty('--accent', '#ea580c');
+        root.style.setProperty('--accent-hover', '#c2410c');
+        root.style.setProperty('--accent-text', '#ffffff');
+      } else {
+        body.classList.add('theme-custom');
+        root.style.setProperty('--bg-base', customTheme.bg);
+        root.style.setProperty('--surface', customTheme.surface);
+        root.style.setProperty('--surface-light', customTheme.bg);
+        root.style.setProperty('--admin-bar', customTheme.surface);
+        root.style.setProperty('--admin-border', 'rgba(255, 255, 255, 0.14)');
+        root.style.setProperty('--text-main', customTheme.text);
+        root.style.setProperty('--text-muted', 'rgba(229, 231, 235, 0.72)');
+        root.style.setProperty('--border-color', 'rgba(255, 255, 255, 0.14)');
+        root.style.setProperty('--accent', customTheme.accent);
+        root.style.setProperty('--accent-hover', customTheme.accent);
+        root.style.setProperty('--accent-text', '#111827');
+      }
+
+      const iconMap = { dark: '🌙', light: '☀️', custom: '🎨' };
+      const labelMap = { dark: 'ดาร์ก', light: 'ไลท์', custom: 'คัสตอม' };
+      const iconEl = document.getElementById('themeIcon');
+      const labelEl = document.getElementById('themeLabel');
+      if (iconEl) iconEl.textContent = iconMap[theme] || '🌙';
+      if (labelEl) labelEl.textContent = labelMap[theme] || 'ดาร์ก';
+    }
+
+    function applyCustomColors() {
+      customTheme = {
+        bg: document.getElementById('customBgColor').value,
+        surface: document.getElementById('customSurfaceColor').value,
+        text: document.getElementById('customTextColor').value,
+        accent: document.getElementById('customAccentColor').value,
+      };
+      localStorage.setItem(STORAGE_KEY_CUSTOM_THEME, JSON.stringify(customTheme));
+      if (currentTheme === 'custom') applyTheme('custom');
+    }
+
+    function resetCustomTheme() {
+      customTheme = { ...DEFAULT_CUSTOM_THEME };
+      localStorage.setItem(STORAGE_KEY_CUSTOM_THEME, JSON.stringify(customTheme));
+      document.getElementById('customBgColor').value = customTheme.bg;
+      document.getElementById('customSurfaceColor').value = customTheme.surface;
+      document.getElementById('customTextColor').value = customTheme.text;
+      document.getElementById('customAccentColor').value = customTheme.accent;
+      applyTheme('custom');
+      showToast('รีเซ็ตสีคัสตอมเรียบร้อยแล้ว');
+    }
+
+    function updateThemeModalUI() {
+      const map = {
+        dark: document.getElementById('themeOptDark'),
+        light: document.getElementById('themeOptLight'),
+        custom: document.getElementById('themeOptCustom'),
+      };
+      Object.entries(map).forEach(([k, el]) => {
+        if (!el) return;
+        el.className = k === currentTheme
+          ? 'p-3 rounded-2xl border-2 border-[#f48fb1] bg-[#24242b] text-center transition cursor-pointer'
+          : 'p-3 rounded-2xl border border-white/10 bg-[#121215] text-center transition cursor-pointer hover:border-[#f48fb1]/50';
+      });
+      const controls = document.getElementById('customThemeControls');
+      if (controls) controls.classList.toggle('hidden', currentTheme !== 'custom');
+    }
+
+    function loadTheme() {
+      const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+      const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM_THEME);
+      if (savedCustom) {
+        try { customTheme = { ...DEFAULT_CUSTOM_THEME, ...JSON.parse(savedCustom) }; } catch {}
+      }
+      currentTheme = ['dark', 'light', 'custom'].includes(savedTheme) ? savedTheme : 'dark';
+      applyTheme(currentTheme);
+    }
+
+    function checkBirthdayPopup() {
+      const today = new Date();
+      const todayDay = today.getDate();
+      const todayMonthName = THAI_MONTHS[today.getMonth()];
+
+      const birthdayMascots = mascots.filter(m => {
+        if (!m.birthday || !m.birthday.trim()) return false;
+        const text = m.birthday.trim();
+        const dayMatch = text.match(/^\s*(\d{1,2})\b/);
+        const day = dayMatch ? parseInt(dayMatch[1], 10) : null;
+        return day === todayDay && text.includes(todayMonthName);
+      });
+
+      if (birthdayMascots.length === 0) return;
+
+      const dateTextEl = document.getElementById('birthdayPopupDateText');
+      if (dateTextEl) {
+        dateTextEl.textContent = `วันนี้ (${todayDay} ${todayMonthName}) เป็นวันเกิดของ`;
+      }
+
+      const listEl = document.getElementById('birthdayPopupList');
+      if (listEl) {
+        listEl.innerHTML = birthdayMascots.map(m => {
+          const avatarHtml = m.image
+            ? `<img src="${m.image}" alt="${m.name}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.textContent='${m.emoji || '✨'}';" />`
+            : (m.emoji || '✨');
+          return `
+            <div onclick="closeModal('birthdayPopupModal'); openMascotDetail('${m.id}')" class="flex items-center gap-3 bg-[#121215] hover:bg-[#24242b] border border-white/10 rounded-2xl p-3 cursor-pointer transition">
+              <div class="w-14 h-14 rounded-2xl bg-[#24242b] border border-[#f48fb1]/40 flex items-center justify-center text-3xl overflow-hidden shrink-0">
+                ${avatarHtml}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-display font-bold text-white text-sm sm:text-base truncate">${m.name}</div>
+                <div class="text-xs text-[#f48fb1] truncate">${m.birthday}</div>
+              </div>
+              <span class="text-xs text-gray-400 shrink-0">ดูประวัติ →</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      openModal('birthdayPopupModal');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadTheme();
+      loadLanguage();
+      loadTimeZoneSettings();
+      loadData();
+      renderMascots();
+      renderSchedule();
+      checkBirthdayPopup();
+      document.addEventListener('click', (e) => {
+        const wrap = document.getElementById('scheduleMascotFilterWrap');
+        const dd = document.getElementById('scheduleMascotDropdown');
+        if (wrap && dd && !wrap.contains(e.target)) {
+          dd.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
